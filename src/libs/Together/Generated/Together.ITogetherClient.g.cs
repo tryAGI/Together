@@ -143,11 +143,6 @@ namespace Together
         /// <summary>
         ///
         /// </summary>
-        public EvaluationClient Evaluation { get; }
-
-        /// <summary>
-        ///
-        /// </summary>
         public FilesClient Files { get; }
 
         /// <summary>
@@ -209,6 +204,11 @@ namespace Together
         ///
         /// </summary>
         public RerankClient Rerank { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ResponsesClient Responses { get; }
 
         /// <summary>
         ///
