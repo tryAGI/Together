@@ -57,6 +57,13 @@ namespace Together
         public string? DraftModel { get; set; }
 
         /// <summary>
+        /// Release channels the revision belongs to, regardless of which channel was listed. `CONFIG_CHANNEL_RC` marks the newest certified revision of its config.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("channels")]
+        public global::System.Collections.Generic.IList<global::Together.DeModelConfigChannel>? Channels { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -86,6 +93,10 @@ namespace Together
         /// <param name="draftModel">
         /// Resource name of the draft model, using `projects/{draftProject}/models/{modelId}`; empty when speculative decoding is not enabled.
         /// </param>
+        /// <param name="channels">
+        /// Release channels the revision belongs to, regardless of which channel was listed. `CONFIG_CHANNEL_RC` marks the newest certified revision of its config.<br/>
+        /// Included only in responses
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -96,7 +107,8 @@ namespace Together
             global::System.Collections.Generic.IList<global::Together.DeSelector> selectors,
             string projectId,
             string referenceModel,
-            string? draftModel)
+            string? draftModel,
+            global::System.Collections.Generic.IList<global::Together.DeModelConfigChannel>? channels)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Certifications = certifications ?? throw new global::System.ArgumentNullException(nameof(certifications));
@@ -105,6 +117,7 @@ namespace Together
             this.ProjectId = projectId ?? throw new global::System.ArgumentNullException(nameof(projectId));
             this.ReferenceModel = referenceModel ?? throw new global::System.ArgumentNullException(nameof(referenceModel));
             this.DraftModel = draftModel;
+            this.Channels = channels;
         }
 
         /// <summary>

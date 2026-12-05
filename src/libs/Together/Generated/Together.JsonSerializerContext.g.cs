@@ -32,6 +32,8 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeEndpointEndpointType), TypeInfoPropertyName = "DeEndpointEndpointType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeDeploymentSummary>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentSummary))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeIPAllowlist))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentSummaryTrafficMode), TypeInfoPropertyName = "DeDeploymentSummaryTrafficMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentSummaryState), TypeInfoPropertyName = "DeDeploymentSummaryState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeAutoscalingResponse), TypeInfoPropertyName = "DeAutoscalingResponse2")]
@@ -67,7 +69,6 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeListPlacementProfilesResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DePlacementProfile>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DePlacementProfile))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeListRemoteUploadEventsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeRemoteUploadEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeRemoteUploadEvent))]
@@ -80,6 +81,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeAdapterEntry))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeDeploymentAdapterStatus>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentAdapterStatus))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeAdapterEntryServingState), TypeInfoPropertyName = "DeAdapterEntryServingState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentAdapterStatusState), TypeInfoPropertyName = "DeDeploymentAdapterStatusState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeListAdaptersResponse))]
@@ -147,6 +149,9 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelPerformanceBenchmarks))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelDeploymentProfileAdapterMode), TypeInfoPropertyName = "DeSupportedModelDeploymentProfileAdapterMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelPricing))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelUnitPrice))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelUnitPriceUnit), TypeInfoPropertyName = "DeSupportedModelUnitPriceUnit2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelUnitPriceTier), TypeInfoPropertyName = "DeSupportedModelUnitPriceTier2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSupportedModelInputModalitie>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelInputModalitie), TypeInfoPropertyName = "DeSupportedModelInputModalitie2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSupportedModelOutputModalitie>))]
@@ -158,6 +163,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSupportedModelCapabilitie>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelCapabilitie), TypeInfoPropertyName = "DeSupportedModelCapabilitie2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelStatus), TypeInfoPropertyName = "DeSupportedModelStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSupportedModelUnitPrice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSupportedModelDeploymentProfile>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeListEndpointEventsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeEndpointEvent>))]
@@ -227,6 +233,8 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeCertification))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeSelector>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSelector))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.DeModelConfigChannel>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeModelConfigChannel), TypeInfoPropertyName = "DeModelConfigChannel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeModelWeights))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeModelVisibility), TypeInfoPropertyName = "DeModelVisibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeRemoteUploadEventLevel), TypeInfoPropertyName = "DeRemoteUploadEventLevel2")]
@@ -501,14 +509,6 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankRequestModel), TypeInfoPropertyName = "RerankRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::System.Collections.Generic.IList<object>, global::System.Collections.Generic.IList<string>>), TypeInfoPropertyName = "OneOfIListObjectIListString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<object>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.RerankResponseResult>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponseResult))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponseResultDocument))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.UsageData))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ErrorData))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ErrorDataError))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.FinishReason), TypeInfoPropertyName = "FinishReason2")]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -523,6 +523,14 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_e050a39467d446fd")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>?), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_f38c2c0c365e74fc")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_6724b54fa98b04fd")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.RerankResponseResult>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponseResult))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RerankResponseResultDocument))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.UsageData))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ErrorData))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ErrorDataError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.FinishReason), TypeInfoPropertyName = "FinishReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.LogprobsPart))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.PromptPartItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.PromptPartItem))]
@@ -546,8 +554,8 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AllOf<global::Together.FinishReason?, object>), TypeInfoPropertyName = "AllOfFinishReasonObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CompletionChoiceDelta))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CompletionChoiceDeltaRole), TypeInfoPropertyName = "CompletionChoiceDeltaRole2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ToolChoice2>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ToolChoice2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ToolChoice>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ToolChoice))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ChatCompletionChoicesDataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionChoicesDataItem))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionMessage))]
@@ -571,7 +579,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestResponseFormatDiscriminatorType), TypeInfoPropertyName = "ChatCompletionRequestResponseFormatDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ToolsPart>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ToolsPart))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::Together.ToolChoice2>), TypeInfoPropertyName = "OneOfStringToolChoice22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::Together.ToolChoice>), TypeInfoPropertyName = "OneOfStringToolChoice2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestReasoningEffort), TypeInfoPropertyName = "ChatCompletionRequestReasoningEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestReasoning))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponseFormatTextType), TypeInfoPropertyName = "ResponseFormatTextType2")]
@@ -760,31 +768,81 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BatchJobWithWarning))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BatchJob))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BatchJobStatus), TypeInfoPropertyName = "BatchJobStatus2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationTypedRequest))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationTypedRequestType), TypeInfoPropertyName = "EvaluationTypedRequestType2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyParameters, global::Together.EvaluationScoreParameters, global::Together.EvaluationCompareParameters>), TypeInfoPropertyName = "OneOfEvaluationClassifyParametersEvaluationScoreParametersEvaluationCompareParameters2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationClassifyParameters))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationScoreParameters))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationCompareParameters))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJudgeModelConfig))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationModelOrString), TypeInfoPropertyName = "EvaluationModelOrString2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationModelRequest, string>), TypeInfoPropertyName = "OneOfEvaluationModelRequestString2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationModelRequest))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJudgeModelConfigModelSource), TypeInfoPropertyName = "EvaluationJudgeModelConfigModelSource2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationModelRequestModelSource), TypeInfoPropertyName = "EvaluationModelRequestModelSource2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationResponse))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationResponseStatus), TypeInfoPropertyName = "EvaluationResponseStatus2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJob))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobType), TypeInfoPropertyName = "EvaluationJobType2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobStatus), TypeInfoPropertyName = "EvaluationJobStatus2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.EvaluationJobStatusUpdate>))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobStatusUpdate))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults, global::Together.EvaluationJobResults>), TypeInfoPropertyName = "OneOfEvaluationClassifyResultsEvaluationScoreResultsEvaluationCompareResultsEvaluationJobResults2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationClassifyResults))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationScoreResults))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationCompareResults))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobResults))]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationScoreResultsAggregatedScores))]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateVideoBody))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.VideoOutputFormat), TypeInfoPropertyName = "VideoOutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.VideoMedia))]
@@ -900,6 +958,103 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BillingUsageLineItem))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BillingUsageLineItemAppliedCredit))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BillingUsageLineItemAppliedCreditType), TypeInfoPropertyName = "BillingUsageLineItemAppliedCreditType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCreateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputItem>>), TypeInfoPropertyName = "OneOfStringIListResponsesInputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesInputItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputItem), TypeInfoPropertyName = "ResponsesInputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesTool>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTool), TypeInfoPropertyName = "ResponsesTool2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoice), TypeInfoPropertyName = "ResponsesToolChoice2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesCreateRequestIncludeItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCreateRequestIncludeItem), TypeInfoPropertyName = "ResponsesCreateRequestIncludeItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCreateRequestTruncation), TypeInfoPropertyName = "ResponsesCreateRequestTruncation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputMessage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItem))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCall))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputMessageType), TypeInfoPropertyName = "ResponsesInputMessageType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputMessageRole), TypeInfoPropertyName = "ResponsesInputMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputContentPart>>), TypeInfoPropertyName = "OneOfStringIListResponsesInputContentPart2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesInputContentPart>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPart), TypeInfoPropertyName = "ResponsesInputContentPart2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant1Type), TypeInfoPropertyName = "ResponsesInputContentPartVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant2Type), TypeInfoPropertyName = "ResponsesInputContentPartVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant2Detail), TypeInfoPropertyName = "ResponsesInputContentPartVariant2Detail2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionTool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomTool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchTool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesNamespaceTool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionToolType), TypeInfoPropertyName = "ResponsesFunctionToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolType), TypeInfoPropertyName = "ResponsesCustomToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesCustomToolFormatVariant1, global::Together.ResponsesCustomToolFormatVariant2>), TypeInfoPropertyName = "OneOfResponsesCustomToolFormatVariant1ResponsesCustomToolFormatVariant22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant1Type), TypeInfoPropertyName = "ResponsesCustomToolFormatVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant2Type), TypeInfoPropertyName = "ResponsesCustomToolFormatVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax), TypeInfoPropertyName = "ResponsesCustomToolFormatVariant2Syntax2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchToolType), TypeInfoPropertyName = "ResponsesToolSearchToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchToolExecution), TypeInfoPropertyName = "ResponsesToolSearchToolExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesNamespaceToolType), TypeInfoPropertyName = "ResponsesNamespaceToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesFunctionTool>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoiceEnum), TypeInfoPropertyName = "ResponsesToolChoiceEnum2_3")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoiceEnum2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoiceEnumType), TypeInfoPropertyName = "ResponsesToolChoiceEnumType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesTextConfigFormatVariant1, global::Together.ResponsesTextConfigFormatVariant2, global::Together.ResponsesTextConfigFormatVariant3>), TypeInfoPropertyName = "OneOfResponsesTextConfigFormatVariant1ResponsesTextConfigFormatVariant2ResponsesTextConfigFormatVariant32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant1Type), TypeInfoPropertyName = "ResponsesTextConfigFormatVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant2Type), TypeInfoPropertyName = "ResponsesTextConfigFormatVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant3Type), TypeInfoPropertyName = "ResponsesTextConfigFormatVariant3Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigVerbosity), TypeInfoPropertyName = "ResponsesTextConfigVerbosity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningConfigEffort), TypeInfoPropertyName = "ResponsesReasoningConfigEffort2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningConfigSummary), TypeInfoPropertyName = "ResponsesReasoningConfigSummary2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesObject))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTimeOffset))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesObjectStatus), TypeInfoPropertyName = "ResponsesObjectStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesObjectError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesObjectIncompleteDetails))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesOutputItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputItem), TypeInfoPropertyName = "ResponsesOutputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesUsage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageType), TypeInfoPropertyName = "ResponsesOutputMessageType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageRole), TypeInfoPropertyName = "ResponsesOutputMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageStatus), TypeInfoPropertyName = "ResponsesOutputMessageStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesOutputText>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputText))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputTextType), TypeInfoPropertyName = "ResponsesOutputTextType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemType), TypeInfoPropertyName = "ResponsesReasoningItemType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemStatus), TypeInfoPropertyName = "ResponsesReasoningItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.ResponsesReasoningItemContentItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemContentItem))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemContentItemType), TypeInfoPropertyName = "ResponsesReasoningItemContentItemType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallType), TypeInfoPropertyName = "ResponsesFunctionCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallStatus), TypeInfoPropertyName = "ResponsesFunctionCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallOutputType), TypeInfoPropertyName = "ResponsesFunctionCallOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallType), TypeInfoPropertyName = "ResponsesCustomToolCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallStatus), TypeInfoPropertyName = "ResponsesCustomToolCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallOutputType), TypeInfoPropertyName = "ResponsesCustomToolCallOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallType), TypeInfoPropertyName = "ResponsesToolSearchCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallExecution), TypeInfoPropertyName = "ResponsesToolSearchCallExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallStatus), TypeInfoPropertyName = "ResponsesToolSearchCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputType), TypeInfoPropertyName = "ResponsesToolSearchOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputExecution), TypeInfoPropertyName = "ResponsesToolSearchOutputExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputStatus), TypeInfoPropertyName = "ResponsesToolSearchOutputStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.OneOf<global::Together.ResponsesFunctionTool, global::Together.ResponsesNamespaceTool>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesFunctionTool, global::Together.ResponsesNamespaceTool>), TypeInfoPropertyName = "OneOfResponsesFunctionToolResponsesNamespaceTool2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesUsageInputTokensDetails))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesUsageOutputTokensDetails))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesStreamEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesStreamEventType), TypeInfoPropertyName = "ResponsesStreamEventType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateImagesGenerationsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AnyOf<global::Together.CreateImagesGenerationsRequestModel?, string>), TypeInfoPropertyName = "AnyOfCreateImagesGenerationsRequestModelString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateImagesGenerationsRequestModel), TypeInfoPropertyName = "CreateImagesGenerationsRequestModel2")]
@@ -913,6 +1068,21 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateFineTunesRequestBatchSize), TypeInfoPropertyName = "CreateFineTunesRequestBatchSize2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AnyOf<global::Together.FullTrainingType, global::Together.LoRATrainingType>), TypeInfoPropertyName = "AnyOfFullTrainingTypeLoRATrainingType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateFineTunesEstimatePriceRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ConfigServiceListProjectConfigsChannel), TypeInfoPropertyName = "ConfigServiceListProjectConfigsChannel2")]
+    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_9a6c1a339fc4e5a1")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_e050a39467d446fd")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>?), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_f38c2c0c365e74fc")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_6724b54fa98b04fd")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RolloutServiceListRolloutsFilter), TypeInfoPropertyName = "RolloutServiceListRolloutsFilter2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EndpointServiceListEndpointEventsMinLevel), TypeInfoPropertyName = "EndpointServiceListEndpointEventsMinLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.EndpointServiceListEndpointEventsSourceKind>))]
@@ -952,11 +1122,15 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetFineTunesModelsSupportedResponseDetailedModel))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetFineTunesModelsLimitsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.BatchJob>))]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.EvaluationJob>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetModelListResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationJobStatusAndResultsResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus), TypeInfoPropertyName = "GetEvaluationJobStatusAndResultsResponseStatus2")]
+    #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationModelListResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationStatusResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationStatusResponseStatus), TypeInfoPropertyName = "GetEvaluationStatusResponseStatus2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults>), TypeInfoPropertyName = "OneOfEvaluationClassifyResultsEvaluationScoreResultsEvaluationCompareResults2")]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeEndpointVisibility?), TypeInfoPropertyName = "NullableDeEndpointVisibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeEndpointEndpointType?), TypeInfoPropertyName = "NullableDeEndpointEndpointType2")]
@@ -969,6 +1143,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeEndpointUpdateVisibility?), TypeInfoPropertyName = "NullableDeEndpointUpdateVisibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DePlacement?), TypeInfoPropertyName = "NullableDePlacement2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentTrafficMode?), TypeInfoPropertyName = "NullableDeDeploymentTrafficMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeAdapterEntryServingState?), TypeInfoPropertyName = "NullableDeAdapterEntryServingState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentAdapterStatusState?), TypeInfoPropertyName = "NullableDeDeploymentAdapterStatusState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeMetricRuleName?), TypeInfoPropertyName = "NullableDeMetricRuleName2")]
@@ -989,6 +1164,8 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeABExperimentMemberRole?), TypeInfoPropertyName = "NullableDeABExperimentMemberRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeInlinePlacementConstraint?), TypeInfoPropertyName = "NullableDeInlinePlacementConstraint2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelDeploymentProfileAdapterMode?), TypeInfoPropertyName = "NullableDeSupportedModelDeploymentProfileAdapterMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelUnitPriceUnit?), TypeInfoPropertyName = "NullableDeSupportedModelUnitPriceUnit2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelUnitPriceTier?), TypeInfoPropertyName = "NullableDeSupportedModelUnitPriceTier2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelInputModalitie?), TypeInfoPropertyName = "NullableDeSupportedModelInputModalitie2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelOutputModalitie?), TypeInfoPropertyName = "NullableDeSupportedModelOutputModalitie2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeSupportedModelProduct?), TypeInfoPropertyName = "NullableDeSupportedModelProduct2")]
@@ -1001,6 +1178,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeUpdateModelRequestVisibility?), TypeInfoPropertyName = "NullableDeUpdateModelRequestVisibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeHeadroomRelation?), TypeInfoPropertyName = "NullableDeHeadroomRelation2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeRemoteUploadStatus?), TypeInfoPropertyName = "NullableDeRemoteUploadStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeModelConfigChannel?), TypeInfoPropertyName = "NullableDeModelConfigChannel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeModelVisibility?), TypeInfoPropertyName = "NullableDeModelVisibility2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeRemoteUploadEventLevel?), TypeInfoPropertyName = "NullableDeRemoteUploadEventLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeDeploymentStatusState?), TypeInfoPropertyName = "NullableDeDeploymentStatusState2")]
@@ -1019,20 +1197,6 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeScalingMetricName?), TypeInfoPropertyName = "NullableDeScalingMetricName2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.DeScalingMetricType?), TypeInfoPropertyName = "NullableDeScalingMetricType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RlWeightSyncType?), TypeInfoPropertyName = "NullableRlWeightSyncType2")]
-    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_9a6c1a339fc4e5a1")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_e050a39467d446fd")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>?), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_f38c2c0c365e74fc")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_6724b54fa98b04fd")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, int?>?), TypeInfoPropertyName = "NullableOneOfStringInt322")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RlComputeConfigGpuType?), TypeInfoPropertyName = "NullableRlComputeConfigGpuType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RlComputeConfigCreateRequestGpuType?), TypeInfoPropertyName = "NullableRlComputeConfigCreateRequestGpuType2")]
@@ -1099,7 +1263,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestFunctionCallEnum?), TypeInfoPropertyName = "NullableChatCompletionRequestFunctionCallEnum2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponseFormat?), TypeInfoPropertyName = "NullableResponseFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestResponseFormatDiscriminatorType?), TypeInfoPropertyName = "NullableChatCompletionRequestResponseFormatDiscriminatorType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::Together.ToolChoice2>?), TypeInfoPropertyName = "NullableOneOfStringToolChoice22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::Together.ToolChoice>?), TypeInfoPropertyName = "NullableOneOfStringToolChoice2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ChatCompletionRequestReasoningEffort?), TypeInfoPropertyName = "NullableChatCompletionRequestReasoningEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponseFormatTextType?), TypeInfoPropertyName = "NullableResponseFormatTextType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponseFormatJsonObjectType?), TypeInfoPropertyName = "NullableResponseFormatJsonObjectType2")]
@@ -1178,16 +1342,36 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.LinearLRSchedulerArgs, global::Together.CosineLRSchedulerArgs>?), TypeInfoPropertyName = "NullableOneOfLinearLRSchedulerArgsCosineLRSchedulerArgs2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateBatchRequestEndpoint?), TypeInfoPropertyName = "NullableCreateBatchRequestEndpoint2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BatchJobStatus?), TypeInfoPropertyName = "NullableBatchJobStatus2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationTypedRequestType?), TypeInfoPropertyName = "NullableEvaluationTypedRequestType2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyParameters, global::Together.EvaluationScoreParameters, global::Together.EvaluationCompareParameters>?), TypeInfoPropertyName = "NullableOneOfEvaluationClassifyParametersEvaluationScoreParametersEvaluationCompareParameters2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationModelOrString?), TypeInfoPropertyName = "NullableEvaluationModelOrString2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationModelRequest, string>?), TypeInfoPropertyName = "NullableOneOfEvaluationModelRequestString2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJudgeModelConfigModelSource?), TypeInfoPropertyName = "NullableEvaluationJudgeModelConfigModelSource2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationModelRequestModelSource?), TypeInfoPropertyName = "NullableEvaluationModelRequestModelSource2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationResponseStatus?), TypeInfoPropertyName = "NullableEvaluationResponseStatus2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobType?), TypeInfoPropertyName = "NullableEvaluationJobType2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EvaluationJobStatus?), TypeInfoPropertyName = "NullableEvaluationJobStatus2")]
+    #pragma warning restore CS0618
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults, global::Together.EvaluationJobResults>?), TypeInfoPropertyName = "NullableOneOfEvaluationClassifyResultsEvaluationScoreResultsEvaluationCompareResultsEvaluationJobResults2")]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.VideoOutputFormat?), TypeInfoPropertyName = "NullableVideoOutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.VideoStatus?), TypeInfoPropertyName = "NullableVideoStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AnyOf<double?, global::Together.VideoFrameImageInputFrame?>?), TypeInfoPropertyName = "NullableAnyOfDoubleVideoFrameImageInputFrame2")]
@@ -1221,6 +1405,61 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.WhoamiResponse?), TypeInfoPropertyName = "NullableWhoamiResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.WhoamiResponseDiscriminatorType?), TypeInfoPropertyName = "NullableWhoamiResponseDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.BillingUsageLineItemAppliedCreditType?), TypeInfoPropertyName = "NullableBillingUsageLineItemAppliedCreditType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputItem>>?), TypeInfoPropertyName = "NullableOneOfStringIListResponsesInputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputItem?), TypeInfoPropertyName = "NullableResponsesInputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTool?), TypeInfoPropertyName = "NullableResponsesTool2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoice?), TypeInfoPropertyName = "NullableResponsesToolChoice2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCreateRequestIncludeItem?), TypeInfoPropertyName = "NullableResponsesCreateRequestIncludeItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCreateRequestTruncation?), TypeInfoPropertyName = "NullableResponsesCreateRequestTruncation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputMessageType?), TypeInfoPropertyName = "NullableResponsesInputMessageType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputMessageRole?), TypeInfoPropertyName = "NullableResponsesInputMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputContentPart>>?), TypeInfoPropertyName = "NullableOneOfStringIListResponsesInputContentPart2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPart?), TypeInfoPropertyName = "NullableResponsesInputContentPart2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant1Type?), TypeInfoPropertyName = "NullableResponsesInputContentPartVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant2Type?), TypeInfoPropertyName = "NullableResponsesInputContentPartVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesInputContentPartVariant2Detail?), TypeInfoPropertyName = "NullableResponsesInputContentPartVariant2Detail2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionToolType?), TypeInfoPropertyName = "NullableResponsesFunctionToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolType?), TypeInfoPropertyName = "NullableResponsesCustomToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesCustomToolFormatVariant1, global::Together.ResponsesCustomToolFormatVariant2>?), TypeInfoPropertyName = "NullableOneOfResponsesCustomToolFormatVariant1ResponsesCustomToolFormatVariant22")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant1Type?), TypeInfoPropertyName = "NullableResponsesCustomToolFormatVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant2Type?), TypeInfoPropertyName = "NullableResponsesCustomToolFormatVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax?), TypeInfoPropertyName = "NullableResponsesCustomToolFormatVariant2Syntax2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchToolType?), TypeInfoPropertyName = "NullableResponsesToolSearchToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchToolExecution?), TypeInfoPropertyName = "NullableResponsesToolSearchToolExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesNamespaceToolType?), TypeInfoPropertyName = "NullableResponsesNamespaceToolType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoiceEnum?), TypeInfoPropertyName = "NullableResponsesToolChoiceEnum2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolChoiceEnumType?), TypeInfoPropertyName = "NullableResponsesToolChoiceEnumType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesTextConfigFormatVariant1, global::Together.ResponsesTextConfigFormatVariant2, global::Together.ResponsesTextConfigFormatVariant3>?), TypeInfoPropertyName = "NullableOneOfResponsesTextConfigFormatVariant1ResponsesTextConfigFormatVariant2ResponsesTextConfigFormatVariant32")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant1Type?), TypeInfoPropertyName = "NullableResponsesTextConfigFormatVariant1Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant2Type?), TypeInfoPropertyName = "NullableResponsesTextConfigFormatVariant2Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigFormatVariant3Type?), TypeInfoPropertyName = "NullableResponsesTextConfigFormatVariant3Type2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesTextConfigVerbosity?), TypeInfoPropertyName = "NullableResponsesTextConfigVerbosity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningConfigEffort?), TypeInfoPropertyName = "NullableResponsesReasoningConfigEffort2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningConfigSummary?), TypeInfoPropertyName = "NullableResponsesReasoningConfigSummary2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTimeOffset?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesObjectStatus?), TypeInfoPropertyName = "NullableResponsesObjectStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputItem?), TypeInfoPropertyName = "NullableResponsesOutputItem2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageType?), TypeInfoPropertyName = "NullableResponsesOutputMessageType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageRole?), TypeInfoPropertyName = "NullableResponsesOutputMessageRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputMessageStatus?), TypeInfoPropertyName = "NullableResponsesOutputMessageStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesOutputTextType?), TypeInfoPropertyName = "NullableResponsesOutputTextType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemType?), TypeInfoPropertyName = "NullableResponsesReasoningItemType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemStatus?), TypeInfoPropertyName = "NullableResponsesReasoningItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesReasoningItemContentItemType?), TypeInfoPropertyName = "NullableResponsesReasoningItemContentItemType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallType?), TypeInfoPropertyName = "NullableResponsesFunctionCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallStatus?), TypeInfoPropertyName = "NullableResponsesFunctionCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesFunctionCallOutputType?), TypeInfoPropertyName = "NullableResponsesFunctionCallOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallType?), TypeInfoPropertyName = "NullableResponsesCustomToolCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallStatus?), TypeInfoPropertyName = "NullableResponsesCustomToolCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesCustomToolCallOutputType?), TypeInfoPropertyName = "NullableResponsesCustomToolCallOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallType?), TypeInfoPropertyName = "NullableResponsesToolSearchCallType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallExecution?), TypeInfoPropertyName = "NullableResponsesToolSearchCallExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchCallStatus?), TypeInfoPropertyName = "NullableResponsesToolSearchCallStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputType?), TypeInfoPropertyName = "NullableResponsesToolSearchOutputType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputExecution?), TypeInfoPropertyName = "NullableResponsesToolSearchOutputExecution2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesToolSearchOutputStatus?), TypeInfoPropertyName = "NullableResponsesToolSearchOutputStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ResponsesFunctionTool, global::Together.ResponsesNamespaceTool>?), TypeInfoPropertyName = "NullableOneOfResponsesFunctionToolResponsesNamespaceTool2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ResponsesStreamEventType?), TypeInfoPropertyName = "NullableResponsesStreamEventType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AnyOf<global::Together.CreateImagesGenerationsRequestModel?, string>?), TypeInfoPropertyName = "NullableAnyOfCreateImagesGenerationsRequestModelString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateImagesGenerationsRequestModel?), TypeInfoPropertyName = "NullableCreateImagesGenerationsRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateImagesGenerationsRequestResponseFormat?), TypeInfoPropertyName = "NullableCreateImagesGenerationsRequestResponseFormat2")]
@@ -1228,6 +1467,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<int?, global::Together.CreateFineTunesRequestBatchSize?>?), TypeInfoPropertyName = "NullableOneOfInt32CreateFineTunesRequestBatchSize2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateFineTunesRequestBatchSize?), TypeInfoPropertyName = "NullableCreateFineTunesRequestBatchSize2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.AnyOf<global::Together.FullTrainingType, global::Together.LoRATrainingType>?), TypeInfoPropertyName = "NullableAnyOfFullTrainingTypeLoRATrainingType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.ConfigServiceListProjectConfigsChannel?), TypeInfoPropertyName = "NullableConfigServiceListProjectConfigsChannel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.RolloutServiceListRolloutsFilter?), TypeInfoPropertyName = "NullableRolloutServiceListRolloutsFilter2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EndpointServiceListEndpointEventsMinLevel?), TypeInfoPropertyName = "NullableEndpointServiceListEndpointEventsMinLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.EndpointServiceListEndpointEventsSourceKind?), TypeInfoPropertyName = "NullableEndpointServiceListEndpointEventsSourceKind2")]
@@ -1251,19 +1491,21 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.CreateFineTunesEstimatePriceResponseVariant1, global::Together.CreateFineTunesEstimatePriceResponseVariant2>?), TypeInfoPropertyName = "NullableOneOfCreateFineTunesEstimatePriceResponseVariant1CreateFineTunesEstimatePriceResponseVariant22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.CreateFineTunesEstimatePriceResponseVariant2UnavailableReason?), TypeInfoPropertyName = "NullableCreateFineTunesEstimatePriceResponseVariant2UnavailableReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.FineTunePreviewMessageError, global::Together.FineTunePreviewDetailError>?), TypeInfoPropertyName = "NullableOneOfFineTunePreviewMessageErrorFineTunePreviewDetailError2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus?), TypeInfoPropertyName = "NullableGetEvaluationJobStatusAndResultsResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.GetEvaluationStatusResponseStatus?), TypeInfoPropertyName = "NullableGetEvaluationStatusResponseStatus2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults>?), TypeInfoPropertyName = "NullableOneOfEvaluationClassifyResultsEvaluationScoreResultsEvaluationCompareResults2")]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DePublicEndpoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeEndpoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeTrafficSplitEntry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeDeploymentSummary>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeABExperimentMember>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeListFilesResponseFile>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeAccessEntry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeInferenceInstanceType>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeRemoteUpload>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DePlacementProfile>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeRemoteUploadEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeDeploymentAdapterStatus>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeAdapterEntry>))]
@@ -1281,6 +1523,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSupportedModelProduct>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSupportedModelFeature>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSupportedModelCapabilitie>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSupportedModelUnitPrice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSupportedModelDeploymentProfile>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeEndpointEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeListRevisionsResponseRevision>))]
@@ -1296,6 +1539,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeDeploymentAnalyticsData>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeCertification>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeSelector>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeModelConfigChannel>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeScalingMetric>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeRegionStatus>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DeRevisionValidationError>))]
@@ -1347,7 +1591,7 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.PromptPartItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.CompletionChoicesDataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.CompletionChoice>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ToolChoice2>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ToolChoice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ChatCompletionChoicesDataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ChatCompletionMessageParam>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ToolsPart>))]
@@ -1361,6 +1605,20 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.AudioTranslationRequestTimestampGranularities?, global::System.Collections.Generic.List<global::Together.AudioTranslationRequestTimestampGranularitie>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.AudioTranslationRequestTimestampGranularitie>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.List<string>>))]
+    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_9a6c1a339fc4e5a1")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_e050a39467d446fd")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>?), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_f38c2c0c365e74fc")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>>), TypeInfoPropertyName = "ChatCompletionUserMessageContentMultimodalItemInputAudio_6724b54fa98b04fd")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.EmbeddingsResponseDataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.DataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.FileResponse>))]
@@ -1371,7 +1629,9 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.FineTuneCheckpoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.QuantizationEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.QuantizationJob>))]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.EvaluationJobStatusUpdate>))]
+    #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.VideoFrameImageInput>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.VideoRef>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<string, global::Together.AudioRef>>))]
@@ -1386,6 +1646,17 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.Project>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.BillingUsageWindow>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.BillingUsageLineItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.List<global::Together.ResponsesInputItem>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesInputItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesTool>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesCreateRequestIncludeItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Together.OneOf<string, global::System.Collections.Generic.List<global::Together.ResponsesInputContentPart>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesInputContentPart>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesFunctionTool>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesOutputItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesOutputText>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ResponsesReasoningItemContentItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.OneOf<global::Together.ResponsesFunctionTool, global::Together.ResponsesNamespaceTool>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.CreateImagesGenerationsRequestImageLora>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.EndpointServiceListEndpointEventsSourceKind>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.ListModelResourcesStatu>))]
@@ -1397,8 +1668,10 @@ namespace Together
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Collections.Generic.Dictionary<string, double>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.GetFineTunesModelsSupportedResponseDetailedModel>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.BatchJob>))]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Together.EvaluationJob>))]
-    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    #pragma warning restore CS0618
+    internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
     /// <summary>
@@ -1455,6 +1728,11 @@ namespace Together
             options.Converters.Add(new global::Together.JsonConverters.QuantizationEventJsonConverter());
             options.Converters.Add(new global::Together.JsonConverters.EvaluationModelOrStringJsonConverter());
             options.Converters.Add(new global::Together.JsonConverters.WhoamiResponseJsonConverter());
+            options.Converters.Add(new global::Together.JsonConverters.ResponsesInputItemJsonConverter());
+            options.Converters.Add(new global::Together.JsonConverters.ResponsesInputContentPartJsonConverter());
+            options.Converters.Add(new global::Together.JsonConverters.ResponsesToolJsonConverter());
+            options.Converters.Add(new global::Together.JsonConverters.ResponsesToolChoiceJsonConverter());
+            options.Converters.Add(new global::Together.JsonConverters.ResponsesOutputItemJsonConverter());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, int?>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, int?>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, int?>());
@@ -1479,7 +1757,7 @@ namespace Together
             options.Converters.Add(new global::Together.JsonConverters.AllOfJsonConverter<global::Together.FinishReason?, object>());
             options.Converters.Add(new global::Together.JsonConverters.AllOfJsonConverter<object, global::Together.LogprobsPart>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.ChatCompletionRequestFunctionCallEnum?, global::Together.ChatCompletionRequestFunctionCallEnum2>());
-            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::Together.ToolChoice2>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::Together.ToolChoice>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.ChatCompletionUserMessageContentMultimodalItemVariant1, global::Together.ChatCompletionUserMessageContentMultimodalItemVariant2, global::Together.ChatCompletionUserMessageContentMultimodalItemVideo, global::Together.ChatCompletionUserMessageContentMultimodalItemAudio, global::Together.ChatCompletionUserMessageContentMultimodalItemInputAudio>());
             options.Converters.Add(new global::Together.JsonConverters.AllOfJsonConverter<global::Together.UsageData, object>());
             options.Converters.Add(new global::Together.JsonConverters.AnyOfJsonConverter<global::Together.AudioSpeechRequestModel?, string>());
@@ -1497,10 +1775,18 @@ namespace Together
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.TrainingMethodSFT, global::Together.TrainingMethodDPO>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<bool?, global::Together.TrainingMethodSFTTrainOnInputs?>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.LinearLRSchedulerArgs, global::Together.CosineLRSchedulerArgs>());
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.EvaluationClassifyParameters, global::Together.EvaluationScoreParameters, global::Together.EvaluationCompareParameters>());
+            #pragma warning restore CS0618
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.EvaluationModelRequest, string>());
+            #pragma warning restore CS0618
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.EvaluationModelRequest, string>());
+            #pragma warning restore CS0618
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults, global::Together.EvaluationJobResults>());
+            #pragma warning restore CS0618
             options.Converters.Add(new global::Together.JsonConverters.AnyOfJsonConverter<double?, global::Together.VideoFrameImageInputFrame?>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::Together.VideoRef>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::Together.AudioRef>());
@@ -1508,6 +1794,12 @@ namespace Together
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.HTTPAutoscalingConfig, global::Together.QueueAutoscalingConfig, global::Together.CustomMetricAutoscalingConfig>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.HTTPAutoscalingConfig, global::Together.QueueAutoscalingConfig, global::Together.CustomMetricAutoscalingConfig>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.HTTPAutoscalingConfig, global::Together.QueueAutoscalingConfig, global::Together.CustomMetricAutoscalingConfig>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputItem>>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputContentPart>>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.ResponsesCustomToolFormatVariant1, global::Together.ResponsesCustomToolFormatVariant2>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.ResponsesTextConfigFormatVariant1, global::Together.ResponsesTextConfigFormatVariant2, global::Together.ResponsesTextConfigFormatVariant3>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<global::Together.ResponsesInputContentPart>>());
+            options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.ResponsesFunctionTool, global::Together.ResponsesNamespaceTool>());
             options.Converters.Add(new global::Together.JsonConverters.AnyOfJsonConverter<global::Together.CreateImagesGenerationsRequestModel?, string>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<int?, global::Together.CreateFineTunesRequestBatchSize?>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.TrainingMethodSFT, global::Together.TrainingMethodDPO>());
@@ -1516,7 +1808,9 @@ namespace Together
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.FullTrainingType, global::Together.LoRATrainingType>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.CreateFineTunesEstimatePriceResponseVariant1, global::Together.CreateFineTunesEstimatePriceResponseVariant2>());
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.FineTunePreviewMessageError, global::Together.FineTunePreviewDetailError>());
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Together.JsonConverters.OneOfJsonConverter<global::Together.EvaluationClassifyResults, global::Together.EvaluationScoreResults, global::Together.EvaluationCompareResults>());
+            #pragma warning restore CS0618
             options.Converters.Add(new global::Together.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -1566,6 +1860,10 @@ namespace Together
                     || typeToConvert == typeof(global::Together.DeDeploymentTrafficMode)
 
                     || typeToConvert == typeof(global::Together.DeDeploymentTrafficMode?)
+
+                    || typeToConvert == typeof(global::Together.DeAdapterEntryServingState)
+
+                    || typeToConvert == typeof(global::Together.DeAdapterEntryServingState?)
 
                     || typeToConvert == typeof(global::Together.DeDeploymentAdapterStatusState)
 
@@ -1643,6 +1941,14 @@ namespace Together
 
                     || typeToConvert == typeof(global::Together.DeSupportedModelDeploymentProfileAdapterMode?)
 
+                    || typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceUnit)
+
+                    || typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceUnit?)
+
+                    || typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceTier)
+
+                    || typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceTier?)
+
                     || typeToConvert == typeof(global::Together.DeSupportedModelInputModalitie)
 
                     || typeToConvert == typeof(global::Together.DeSupportedModelInputModalitie?)
@@ -1682,6 +1988,10 @@ namespace Together
                     || typeToConvert == typeof(global::Together.DeRemoteUploadStatus)
 
                     || typeToConvert == typeof(global::Together.DeRemoteUploadStatus?)
+
+                    || typeToConvert == typeof(global::Together.DeModelConfigChannel)
+
+                    || typeToConvert == typeof(global::Together.DeModelConfigChannel?)
 
                     || typeToConvert == typeof(global::Together.DeModelVisibility)
 
@@ -2311,6 +2621,182 @@ namespace Together
 
                     || typeToConvert == typeof(global::Together.BillingUsageLineItemAppliedCreditType?)
 
+                    || typeToConvert == typeof(global::Together.ResponsesCreateRequestIncludeItem)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCreateRequestIncludeItem?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCreateRequestTruncation)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCreateRequestTruncation?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputMessageType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputMessageType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputMessageRole)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputMessageRole?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant1Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant1Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Detail)
+
+                    || typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Detail?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionToolType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionToolType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant1Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant1Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchToolType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchToolType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchToolExecution)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchToolExecution?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesNamespaceToolType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesNamespaceToolType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolChoiceEnum)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolChoiceEnum?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolChoiceEnumType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolChoiceEnumType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant1Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant1Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant2Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant2Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant3Type)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant3Type?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigVerbosity)
+
+                    || typeToConvert == typeof(global::Together.ResponsesTextConfigVerbosity?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningConfigEffort)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningConfigEffort?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningConfigSummary)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningConfigSummary?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesObjectStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesObjectStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageRole)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageRole?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputMessageStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputTextType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesOutputTextType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemContentItemType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesReasoningItemContentItemType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallOutputType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesFunctionCallOutputType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallOutputType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesCustomToolCallOutputType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallExecution)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallExecution?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchCallStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputType?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputExecution)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputExecution?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputStatus)
+
+                    || typeToConvert == typeof(global::Together.ResponsesToolSearchOutputStatus?)
+
+                    || typeToConvert == typeof(global::Together.ResponsesStreamEventType)
+
+                    || typeToConvert == typeof(global::Together.ResponsesStreamEventType?)
+
                     || typeToConvert == typeof(global::Together.CreateImagesGenerationsRequestModel)
 
                     || typeToConvert == typeof(global::Together.CreateImagesGenerationsRequestModel?)
@@ -2326,6 +2812,10 @@ namespace Together
                     || typeToConvert == typeof(global::Together.CreateFineTunesRequestBatchSize)
 
                     || typeToConvert == typeof(global::Together.CreateFineTunesRequestBatchSize?)
+
+                    || typeToConvert == typeof(global::Together.ConfigServiceListProjectConfigsChannel)
+
+                    || typeToConvert == typeof(global::Together.ConfigServiceListProjectConfigsChannel?)
 
                     || typeToConvert == typeof(global::Together.RolloutServiceListRolloutsFilter)
 
@@ -2411,9 +2901,9 @@ namespace Together
 
                     || typeToConvert == typeof(global::Together.CreateFineTunesEstimatePriceResponseVariant2UnavailableReason?)
 
-                    || typeToConvert == typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus)
+                    || typeToConvert == typeof(global::Together.GetEvaluationStatusResponseStatus)
 
-                    || typeToConvert == typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus?);
+                    || typeToConvert == typeof(global::Together.GetEvaluationStatusResponseStatus?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -2488,6 +2978,16 @@ namespace Together
                 if (typeToConvert == typeof(global::Together.DeDeploymentTrafficMode?))
                 {
                     return new global::Together.JsonConverters.DeDeploymentTrafficModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeAdapterEntryServingState))
+                {
+                    return new global::Together.JsonConverters.DeAdapterEntryServingStateJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeAdapterEntryServingState?))
+                {
+                    return new global::Together.JsonConverters.DeAdapterEntryServingStateNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Together.DeDeploymentAdapterStatusState))
@@ -2680,6 +3180,26 @@ namespace Together
                     return new global::Together.JsonConverters.DeSupportedModelDeploymentProfileAdapterModeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceUnit))
+                {
+                    return new global::Together.JsonConverters.DeSupportedModelUnitPriceUnitJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceUnit?))
+                {
+                    return new global::Together.JsonConverters.DeSupportedModelUnitPriceUnitNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceTier))
+                {
+                    return new global::Together.JsonConverters.DeSupportedModelUnitPriceTierJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeSupportedModelUnitPriceTier?))
+                {
+                    return new global::Together.JsonConverters.DeSupportedModelUnitPriceTierNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Together.DeSupportedModelInputModalitie))
                 {
                     return new global::Together.JsonConverters.DeSupportedModelInputModalitieJsonConverter();
@@ -2778,6 +3298,16 @@ namespace Together
                 if (typeToConvert == typeof(global::Together.DeRemoteUploadStatus?))
                 {
                     return new global::Together.JsonConverters.DeRemoteUploadStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeModelConfigChannel))
+                {
+                    return new global::Together.JsonConverters.DeModelConfigChannelJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.DeModelConfigChannel?))
+                {
+                    return new global::Together.JsonConverters.DeModelConfigChannelNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Together.DeModelVisibility))
@@ -4350,6 +4880,446 @@ namespace Together
                     return new global::Together.JsonConverters.BillingUsageLineItemAppliedCreditTypeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Together.ResponsesCreateRequestIncludeItem))
+                {
+                    return new global::Together.JsonConverters.ResponsesCreateRequestIncludeItemJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCreateRequestIncludeItem?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCreateRequestIncludeItemNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCreateRequestTruncation))
+                {
+                    return new global::Together.JsonConverters.ResponsesCreateRequestTruncationJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCreateRequestTruncation?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCreateRequestTruncationNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputMessageType))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputMessageTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputMessageType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputMessageTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputMessageRole))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputMessageRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputMessageRole?))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputMessageRoleNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant1Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant1TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant1Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant1TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant2TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant2TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Detail))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant2DetailJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesInputContentPartVariant2Detail?))
+                {
+                    return new global::Together.JsonConverters.ResponsesInputContentPartVariant2DetailNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionToolType))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionToolTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionToolType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionToolTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolType))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant1Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant1TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant1Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant1TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant2TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant2TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant2SyntaxJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolFormatVariant2Syntax?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolFormatVariant2SyntaxNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchToolType))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchToolTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchToolType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchToolTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchToolExecution))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchToolExecutionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchToolExecution?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchToolExecutionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesNamespaceToolType))
+                {
+                    return new global::Together.JsonConverters.ResponsesNamespaceToolTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesNamespaceToolType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesNamespaceToolTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolChoiceEnum))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolChoiceEnumJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolChoiceEnum?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolChoiceEnumNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolChoiceEnumType))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolChoiceEnumTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolChoiceEnumType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolChoiceEnumTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant1Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant1TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant1Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant1TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant2Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant2TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant2Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant2TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant3Type))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant3TypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigFormatVariant3Type?))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigFormatVariant3TypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigVerbosity))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigVerbosityJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesTextConfigVerbosity?))
+                {
+                    return new global::Together.JsonConverters.ResponsesTextConfigVerbosityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningConfigEffort))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningConfigEffortJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningConfigEffort?))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningConfigEffortNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningConfigSummary))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningConfigSummaryJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningConfigSummary?))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningConfigSummaryNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesObjectStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesObjectStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesObjectStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesObjectStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageType))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageRole))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageRole?))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageRoleNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputMessageStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputMessageStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputTextType))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputTextTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesOutputTextType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesOutputTextTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemType))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemContentItemType))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemContentItemTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesReasoningItemContentItemType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesReasoningItemContentItemTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallType))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallOutputType))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallOutputTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesFunctionCallOutputType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesFunctionCallOutputTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallType))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallOutputType))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallOutputTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesCustomToolCallOutputType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesCustomToolCallOutputTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallType))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallExecution))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallExecutionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallExecution?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallExecutionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchCallStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchCallStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputType))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputExecution))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputExecutionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputExecution?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputExecutionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputStatus))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesToolSearchOutputStatus?))
+                {
+                    return new global::Together.JsonConverters.ResponsesToolSearchOutputStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesStreamEventType))
+                {
+                    return new global::Together.JsonConverters.ResponsesStreamEventTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ResponsesStreamEventType?))
+                {
+                    return new global::Together.JsonConverters.ResponsesStreamEventTypeNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Together.CreateImagesGenerationsRequestModel))
                 {
                     return new global::Together.JsonConverters.CreateImagesGenerationsRequestModelJsonConverter();
@@ -4388,6 +5358,16 @@ namespace Together
                 if (typeToConvert == typeof(global::Together.CreateFineTunesRequestBatchSize?))
                 {
                     return new global::Together.JsonConverters.CreateFineTunesRequestBatchSizeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ConfigServiceListProjectConfigsChannel))
+                {
+                    return new global::Together.JsonConverters.ConfigServiceListProjectConfigsChannelJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Together.ConfigServiceListProjectConfigsChannel?))
+                {
+                    return new global::Together.JsonConverters.ConfigServiceListProjectConfigsChannelNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Together.RolloutServiceListRolloutsFilter))
@@ -4600,14 +5580,14 @@ namespace Together
                     return new global::Together.JsonConverters.CreateFineTunesEstimatePriceResponseVariant2UnavailableReasonNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus))
+                if (typeToConvert == typeof(global::Together.GetEvaluationStatusResponseStatus))
                 {
-                    return new global::Together.JsonConverters.GetEvaluationJobStatusAndResultsResponseStatusJsonConverter();
+                    return new global::Together.JsonConverters.GetEvaluationStatusResponseStatusJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Together.GetEvaluationJobStatusAndResultsResponseStatus?))
+                if (typeToConvert == typeof(global::Together.GetEvaluationStatusResponseStatus?))
                 {
-                    return new global::Together.JsonConverters.GetEvaluationJobStatusAndResultsResponseStatusNullableJsonConverter();
+                    return new global::Together.JsonConverters.GetEvaluationStatusResponseStatusNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }
@@ -4616,7 +5596,7 @@ namespace Together
         private sealed class LazyChunkResolver : global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver
         {
             private readonly object _gate = new();
-            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[3];
+            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[4];
 
             public global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? GetTypeInfo(
                 global::System.Type type,
@@ -4657,6 +5637,8 @@ namespace Together
                     1 => new SourceGenerationContextChunk1(new global::System.Text.Json.JsonSerializerOptions()),
 
                     2 => new SourceGenerationContextChunk2(new global::System.Text.Json.JsonSerializerOptions()),
+
+                    3 => new SourceGenerationContextChunk3(new global::System.Text.Json.JsonSerializerOptions()),
                     _ => throw new global::System.ArgumentOutOfRangeException(nameof(index)),
                 };
             }
