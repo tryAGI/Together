@@ -24,6 +24,12 @@ namespace Together
         public global::Together.DeCreateEndpointRequestVisibility? Visibility { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ipAllowlist")]
+        public global::Together.DeIPAllowlist? IpAllowlist { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -39,15 +45,18 @@ namespace Together
         /// Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project; `VISIBILITY_INTERNAL` shares it with the organization.<br/>
         /// Default Value: VISIBILITY_PRIVATE
         /// </param>
+        /// <param name="ipAllowlist"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public DeCreateEndpointRequest(
             string name,
-            global::Together.DeCreateEndpointRequestVisibility? visibility)
+            global::Together.DeCreateEndpointRequestVisibility? visibility,
+            global::Together.DeIPAllowlist? ipAllowlist)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Visibility = visibility;
+            this.IpAllowlist = ipAllowlist;
         }
 
         /// <summary>
