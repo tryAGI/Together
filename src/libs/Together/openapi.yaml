@@ -312,6 +312,13 @@ paths:
           schema:
             type: string
             description: Cursor from a previous list response.
+        - name: channel
+          in: query
+          schema:
+            enum:
+              - CONFIG_CHANNEL_STABLE
+            type: string
+            description: Release channel to list. `CONFIG_CHANNEL_STABLE` lists each Model Garden profile's pinned revision, plus the newest certified revision of configs the Garden never pins; the first page carries every pinned row on top of `limit`, so later pages may run short. When omitted, lists the newest certified revision of each config.
       responses:
         "200":
           description: OK
@@ -8247,6 +8254,130 @@ paths:
                    ],
                    "reasoning": {"enabled": false}
                  }'
+  /v1/responses:
+    post:
+      tags: ['Responses']
+      summary: Create response
+      description: |
+        Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+
+        Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+
+        For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+      operationId: responses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponsesCreateRequest'
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponsesObject'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/ResponsesStreamEvent'
+        '400':
+          description: 'BadRequest'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '401':
+          description: 'Unauthorized'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: 'NotFound'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '429':
+          description: 'RateLimit'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '503':
+          description: 'Overloaded'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '504':
+          description: 'Timeout'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+      deprecated: false
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |
+            curl -X POST "https://api.together.ai/v1/responses" \
+                 -H "Authorization: Bearer $TOGETHER_API_KEY" \
+                 -H "Content-Type: application/json" \
+                 -d '{
+                   "model": "zai-org/GLM-5.3",
+                   "input": "Explain what a mixture-of-experts model is in two sentences."
+                 }'
+        - lang: Python
+          label: OpenAI SDK (Python)
+          source: |
+            import os
+            import openai
+
+            client = openai.OpenAI(
+                api_key=os.environ["TOGETHER_API_KEY"],
+                base_url="https://api.together.ai/v1",
+            )
+
+            response = client.responses.create(
+                model="zai-org/GLM-5.3",
+                input="Explain what a mixture-of-experts model is in two sentences.",
+            )
+
+            print(response.output_text)
+        - lang: TypeScript
+          label: OpenAI SDK (TypeScript)
+          source: |
+            import OpenAI from "openai";
+
+            const client = new OpenAI({
+              apiKey: process.env.TOGETHER_API_KEY,
+              baseURL: "https://api.together.ai/v1",
+            });
+
+            const response = await client.responses.create({
+              model: "zai-org/GLM-5.3",
+              input: "Explain what a mixture-of-experts model is in two sentences.",
+            });
+
+            console.log(response.output_text);
+        - lang: JavaScript
+          label: OpenAI SDK (JavaScript)
+          source: |
+            import OpenAI from "openai";
+
+            const client = new OpenAI({
+              apiKey: process.env.TOGETHER_API_KEY,
+              baseURL: "https://api.together.ai/v1",
+            });
+
+            const response = await client.responses.create({
+              model: "zai-org/GLM-5.3",
+              input: "Explain what a mixture-of-experts model is in two sentences.",
+            });
+
+            console.log(response.output_text);
   /v1/completions:
     post:
       tags: ['Completion']
@@ -8943,6 +9074,24 @@ paths:
                 $ref: '#/components/schemas/ErrorData'
         '401':
           description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '402':
+          description: The account balance is below its negative balance limit, so uploads are refused.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: The account is blocked and cannot upload files.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '503':
+          description: Account standing could not be verified, so the upload was refused. Retry later.
           content:
             application/json:
               schema:
@@ -12604,11 +12753,7 @@ paths:
                  -H "Content-Type: application/json"
   /v1/evaluation:
     post:
-      tags:
-        - evaluation
-      summary: Create an evaluation job
-      operationId: createEvaluationJob
-
+      deprecated: true
       requestBody:
         required: true
         content:
@@ -12617,200 +12762,59 @@ paths:
               $ref: "#/components/schemas/EvaluationTypedRequest"
       responses:
         "200":
-          description: "Evaluation job created successfully"
+          description: OK
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvaluationResponse"
-        "400":
-          description: "Invalid request format"
+        "410":
+          description: Gone
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorData"
-        "500":
-          description: "Failed to create evaluation job"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorData"
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.evals.create(
-                type="classify",
-                parameters={
-                    "judge": {
-                        "model": "openai/gpt-oss-120b",
-                        "model_source": "serverless",
-                        "system_template": "You are an expert evaluator...",
-                    },
-                    "input_data_file_path": "<FILE_ID>",
-                    "labels": ["good", "bad"],
-                    "pass_labels": ["good"],
-                    "model_to_evaluate": "Qwen/Qwen3.5-9B",
-                },
-            )
-
-            print(response.workflow_id)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.create({
-              type: 'classify',
-              parameters: {
-                judge: {
-                  model: 'openai/gpt-oss-120b',
-                  model_source: 'serverless',
-                  system_template: 'You are an expert evaluator...',
-                },
-                input_data_file_path: '<FILE_ID>',
-                labels: ['good', 'bad'],
-                pass_labels: ['good'],
-                model_to_evaluate: 'Qwen/Qwen3.5-9B',
-              },
-            });
-
-            console.log(response.workflow_id);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.create({
-              type: 'classify',
-              parameters: {
-                judge: {
-                  model: 'openai/gpt-oss-120b',
-                  model_source: 'serverless',
-                  system_template: 'You are an expert evaluator...',
-                },
-                input_data_file_path: '<FILE_ID>',
-                labels: ['good', 'bad'],
-                pass_labels: ['good'],
-                model_to_evaluate: 'Qwen/Qwen3.5-9B',
-              },
-            });
-
-            console.log(response.workflow_id);
     get:
-      tags:
-        - evaluation
-      summary: Get all evaluation jobs
-      operationId: getAllEvaluationJobs
+      deprecated: true
       parameters:
         - name: status
           in: query
           required: false
           schema:
             type: string
-            description: Filter evaluation jobs by status
         - name: limit
           in: query
           required: false
           schema:
             type: integer
             default: 10
-            description: Limit the number of results
       responses:
         "200":
-          description: "evaluation jobs retrieved successfully"
+          description: OK
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/EvaluationJob"
-        "400":
-          description: "Invalid request format"
+        "410":
+          description: Gone
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorData"
-        "500":
-          description: "Error retrieving jobs from manager"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorData"
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.evals.list()
-
-            for job in response:
-                print(job.workflow_id)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.list();
-
-            for (const job of response) {
-              console.log(job.workflow_id);
-            }
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.list();
-
-            for (const job of response) {
-              console.log(job.workflow_id);
-            }
   /v1/evaluation/model-list:
     get:
-      tags:
-        - evaluation
-      summary: Get model list
-      operationId: getModelList
+      deprecated: true
       parameters:
         - name: model_source
           in: query
           required: false
           schema:
             type: string
-            description: Filter models by source
             default: "all"
       responses:
         "200":
-          description: "Model list retrieved successfully"
+          description: OK
           content:
             application/json:
               schema:
@@ -12820,147 +12824,46 @@ paths:
                     type: array
                     items:
                       type: string
-                      description: "The name of the model"
-        "400":
-          description: "Invalid request format"
+        "410":
+          description: Gone
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorData"
-        "500":
-          description: "Error retrieving model list"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorData"
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-
-            client = Together()
-
-            # The SDK has no dedicated method for this endpoint yet, so call it with
-            # the client's generic GET helper.
-            models = client.get(
-                "/v1/evaluation/model-list",
-                cast_to=object,
-                options={"params": {"model_source": "serverless"}},
-            )
-            print(models)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together();
-
-            // The SDK has no dedicated method for this endpoint yet, so call it with
-            // the client's generic GET helper.
-            const models = await client.get("/v1/evaluation/model-list", {
-              query: { model_source: "serverless" },
-            });
-            console.log(models);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together();
-
-            // The SDK has no dedicated method for this endpoint yet, so call it with
-            // the client's generic GET helper.
-            const models = await client.get("/v1/evaluation/model-list", {
-              query: { model_source: "serverless" },
-            });
-            console.log(models);
   /v1/evaluation/{id}:
     get:
-      tags:
-        - evaluation
-      summary: Get evaluation job details
-      operationId: getEvaluationJobDetails
+      deprecated: true
       parameters:
         - name: id
           in: path
           required: true
           schema:
-            description: The ID of the evaluation job to retrieve
             type: string
       responses:
         "200":
-          description: "Evaluation job details retrieved successfully"
+          description: OK
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvaluationJob"
-        "404":
-          description: "Evaluation job not found"
+        "410":
+          description: Gone
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorData"
-        "500":
-          description: "Failed to get evaluation job"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorData"
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.evals.retrieve('<EVALUATION_ID>')
-
-            print(response)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.retrieve('<EVALUATION_ID>');
-
-            console.log(response);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.retrieve('<EVALUATION_ID>');
-
-            console.log(response);
   /v1/evaluation/{id}/status:
     get:
-      tags:
-        - evaluation
-      summary: Get evaluation job status and results
-      operationId: getEvaluationJobStatusAndResults
+      deprecated: true
       parameters:
         - name: id
           in: path
           required: true
           schema:
-            description: The ID of the evaluation job to get the status of
             type: string
       responses:
         "200":
-          description: "Evaluation job status and results retrieved successfully"
+          description: OK
           content:
             application/json:
               schema:
@@ -12968,67 +12871,18 @@ paths:
                 properties:
                   status:
                     type: string
-                    description: "The status of the evaluation job"
                     enum: ["completed", "error", "user_error", "running", "queued", "pending"]
                   results:
-                    description: "The results of the evaluation job"
                     oneOf:
                       - $ref: "#/components/schemas/EvaluationClassifyResults"
                       - $ref: "#/components/schemas/EvaluationScoreResults"
                       - $ref: "#/components/schemas/EvaluationCompareResults"
-        "404":
-          description: "Evaluation job not found"
+        "410":
+          description: Gone
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorData"
-        "500":
-          description: "Failed to get evaluation job"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorData"
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.evals.status('<EVALUATION_ID>')
-
-            print(response.status)
-            print(response.results)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.status('<EVALUATION_ID>');
-
-            console.log(response.status);
-            console.log(response.results);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.evals.status('<EVALUATION_ID>');
-
-            console.log(response.status);
-            console.log(response.results);
   /v1/realtime:
     get:
       tags: ['Audio']
@@ -14082,6 +13936,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorData'
+      x-codeSamples:
+        - lang: Python
+          label: Together AI SDK (Python)
+          source: |
+            from together import Together
+
+            client = Together()
+
+            estimate = client.post_training.rollouts.estimate(
+                base_model="Qwen/Qwen3.5-9B",
+                episodes=1024,
+                concurrency=64,
+                prompt_tokens=2000,
+                turns=4,
+                added_tokens_per_turn=1500,
+                generated_tokens_per_turn=500,
+                compute_config={"gpu_type": "B200-SXM", "num_generator_replicas": 1},
+            )
+            print(estimate.wall_seconds, estimate.estimated_price, estimate.currency)
   /v1/rl/training-sessions:
     get:
       summary: List training sessions
@@ -16039,7 +15912,7 @@ paths:
       tags: ['Account']
       summary: Identify the caller
       description: >
-        Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.
+        Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.
 
         For project-scoped credentials, `project.slug` can be used with an endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint inference calls.
       operationId: whoami
@@ -16050,6 +15923,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WhoamiResponse'
+              # WhoamiResponse is a oneOf, and doc generators build the response
+              # example from its first variant only. One named example per variant
+              # shows the exact body each credential type gets back.
+              examples:
+                project_api_key:
+                  summary: Project API key
+                  value:
+                    type: project_api_key
+                    api_key:
+                      id: key_CTnK8fQyRz3uVbW6aHd2M
+                    organization:
+                      id: org_CWx4pLm9sTe7YjN2kQa5B
+                      name: Acme
+                    project:
+                      id: proj_CczF9KYFantA84sNYDTJd
+                      name: Acme Production
+                      slug: acme-production-4821
+                org_api_key:
+                  summary: Organization API key
+                  value:
+                    type: org_api_key
+                    api_key:
+                      id: key_Hv2mP7xNq4Rf9Cs6TwK3B
+                    organization:
+                      id: org_CWx4pLm9sTe7YjN2kQa5B
+                      name: Acme
+                user_jwt:
+                  summary: User JWT
+                  value:
+                    type: user_jwt
+                    user:
+                      id: user_CKfewYkQBpaEmN7wuQS3W
+                user_org_jwt:
+                  summary: User organization JWT
+                  value:
+                    type: user_org_jwt
+                    user:
+                      id: user_CKfewYkQBpaEmN7wuQS3W
+                    organization:
+                      id: org_CWx4pLm9sTe7YjN2kQa5B
+                      name: Acme
+                user_org_project_jwt:
+                  summary: User organization project JWT
+                  value:
+                    type: user_org_project_jwt
+                    user:
+                      id: user_CKfewYkQBpaEmN7wuQS3W
+                    organization:
+                      id: org_CWx4pLm9sTe7YjN2kQa5B
+                      name: Acme
+                    project:
+                      id: proj_CczF9KYFantA84sNYDTJd
+                      name: Acme Production
+                      slug: acme-production-4821
         '400':
           description: Invalid request
           content:
@@ -16098,12 +16025,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorData'
-        '504':
-          description: Request timed out
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorData'
       x-codeSamples:
         - lang: Python
           label: Together AI SDK (Python)
@@ -16139,7 +16060,7 @@ paths:
       tags: ['Billing']
       summary: Get billing usage
       description: >
-        Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+        Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
       operationId: getBillingUsage
       parameters:
         - name: month
@@ -16151,9 +16072,8 @@ paths:
         - name: organization_id
           in: query
           schema:
-            description: Organization to report on. Usage is always reported for the organization that owns the API key, so this is optional; supplying an ID that is not that organization returns 403.
+            deprecated: true
             type: string
-            minLength: 1
         - name: granularity
           in: query
           schema:
@@ -16197,7 +16117,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorData'
         '403':
-          description: Forbidden — organization_id does not match the organization that owns the API key
+          description: Forbidden — the caller is not permitted to perform this request
           content:
             application/json:
               schema:
@@ -16214,57 +16134,161 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorData'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+  /v1/org/billing/usage:
+    get:
+      tags: ['Billing']
+      summary: Get organization billing usage
+      description: >
+        Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC). The organization is derived from the authenticated credential. Accepts organization-scoped API keys and CLI sessions for organization admins; project-scoped API keys cannot access this report.
+      operationId: getOrganizationBillingUsage
+      parameters:
+        - name: month
+          in: query
+          schema:
+            description: Billing month in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) `YYYY-MM` format. Defaults to the current month, which returns data through yesterday (daily) or the last completed hour (hourly).
+            type: string
+            pattern: '^\d{4}-(0[1-9]|1[0-2])$'
+        - name: granularity
+          in: query
+          schema:
+            description: Time window size for rows. 'hour' returns ~24x more rows than 'day'.
+            type: string
+            enum:
+              - day
+              - hour
+            default: day
+        - name: limit
+          in: query
+          schema:
+            description: Maximum number of time windows per page (max 100).
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 100
+        - name: after
+          in: query
+          schema:
+            description: >-
+              Opaque cursor from a previous response's `next_cursor`. Only valid for the month and granularity it was issued for. Current-month data is a moving snapshot: each page reflects data as of its request, so newly completed windows may appear at the end of the sequence.
+            type: string
+        - name: prorate_fixed_spend
+          in: query
+          schema:
+            description: Spread fixed commitment spend evenly across the windows of its billing period. When false, fixed spend appears in the window it was billed in.
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Billing usage report for the requested month
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingUsageReport'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '401':
+          description: Unauthorized — missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden — project-scoped API keys and non-admin credentials cannot access this report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: Not found — the organization was not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
       x-codeSamples:
         - lang: Python
           label: Together AI SDK (Python)
           source: |
             from together import Together
 
+            # TOGETHER_API_KEY must be an organization-scoped API key.
             client = Together()
 
-            # The SDK has no dedicated method for this endpoint yet, so call it with
-            # the client's generic GET helper.
-            usage = client.get(
-                "/v1/billing/usage",
-                cast_to=object,
-                options={"params": {"month": "2026-06", "granularity": "day"}},
+            windows = client.organization.billing.list_usage(
+                month="2026-06",
+                granularity="day",
+                prorate_fixed_spend=True,
             )
-            print(usage)
+            for window in windows:
+                for item in window.line_items:
+                    print(window.start_time, item.type, item.product_name, item.cost)
         - lang: TypeScript
           label: Together AI SDK (TypeScript)
           source: |
             import Together from "together-ai";
 
+            // TOGETHER_API_KEY must be an organization-scoped API key.
             const client = new Together();
 
-            // The SDK has no dedicated method for this endpoint yet, so call it with
-            // the client's generic GET helper.
-            const usage = await client.get("/v1/billing/usage", {
-              query: { month: "2026-06", granularity: "day" },
+            const windows = client.organization.billing.listUsage({
+              month: "2026-06",
+              granularity: "day",
+              prorate_fixed_spend: true,
             });
-            console.log(usage);
+            for await (const window of windows) {
+              for (const item of window.line_items) {
+                console.log(window.start_time, item.type, item.product_name, item.cost);
+              }
+            }
         - lang: JavaScript
           label: Together AI SDK (JavaScript)
           source: |
             import Together from "together-ai";
 
+            // TOGETHER_API_KEY must be an organization-scoped API key.
             const client = new Together();
 
-            // The SDK has no dedicated method for this endpoint yet, so call it with
-            // the client's generic GET helper.
-            const usage = await client.get("/v1/billing/usage", {
-              query: { month: "2026-06", granularity: "day" },
+            const windows = client.organization.billing.listUsage({
+              month: "2026-06",
+              granularity: "day",
+              prorate_fixed_spend: true,
             });
-            console.log(usage);
+            for await (const window of windows) {
+              for (const item of window.line_items) {
+                console.log(window.start_time, item.type, item.product_name, item.cost);
+              }
+            }
         - lang: Shell
           label: cURL
           source: |
+            # TOGETHER_API_KEY must be an organization-scoped API key.
             # First page
-            curl "https://api.together.ai/v1/billing/usage?month=2026-06&granularity=day" \
+            curl "https://api.together.ai/v1/org/billing/usage?month=2026-06&granularity=day&prorate_fixed_spend=true" \
                  -H "Authorization: Bearer $TOGETHER_API_KEY"
 
             # Next page: pass the previous response's next_cursor
-            curl "https://api.together.ai/v1/billing/usage?month=2026-06&granularity=day&after=<NEXT_CURSOR>" \
+            curl "https://api.together.ai/v1/org/billing/usage?month=2026-06&granularity=day&prorate_fixed_spend=true&after=<NEXT_CURSOR>" \
                  -H "Authorization: Bearer $TOGETHER_API_KEY"
 components:
   securitySchemes:
@@ -16420,6 +16444,21 @@ components:
           readOnly: true
           type: string
           description: ID of the currently active rollout in an in-flight state, including paused.
+        ipAllowlist:
+          allOf:
+            - $ref: '#/components/schemas/DE.IPAllowlist'
+    DE.IPAllowlist:
+      type: object
+      description: Addresses allowed to call an endpoint for inference. While an endpoint has a list, inference requests from an address not on it are refused with HTTP 403.
+      required:
+        - cidrs
+      properties:
+        cidrs:
+          type: array
+          items:
+            type: string
+          description: |-
+            At most 200 IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.7` or `203.0.113.0/24`. Responses return each entry as a CIDR range in canonical form (`203.0.113.7/32`).
     DE.DeploymentSummary:
       type: object
       description: Compact deployment status embedded in an endpoint response.
@@ -16534,6 +16573,9 @@ components:
             - VISIBILITY_INTERNAL
           type: string
           description: Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project; `VISIBILITY_INTERNAL` shares it with the organization.
+        ipAllowlist:
+          allOf:
+            - $ref: '#/components/schemas/DE.IPAllowlist'
     DE.EndpointUpdate:
       type: object
       description: Mutable endpoint fields for update requests.
@@ -16556,6 +16598,9 @@ components:
             - VISIBILITY_INTERNAL
           type: string
           description: Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project; `VISIBILITY_INTERNAL` shares it with the organization.
+        ipAllowlist:
+          allOf:
+            - $ref: '#/components/schemas/DE.IPAllowlist'
     DE.CreateDeploymentRequest:
       type: object
       description: Configuration for creating a deployment that binds a model and immutable config to an endpoint.
@@ -16972,6 +17017,7 @@ components:
         - perCluster
         - etag
         - id
+        - servingState
       properties:
         adapterModelId:
           type: string
@@ -16983,7 +17029,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DE.DeploymentAdapterStatus'
-          description: Per-cluster adapter load state reported by the controller.
+          description: Per-cluster adapter load state reported by the controller for the clusters the deployment is placed on. Empty while the deployment is stopped or being torn down, and briefly after AddAdapter.
         etag:
           type: string
           description: Row-level etag required for UpdateAdapter and RemoveAdapter.
@@ -16996,6 +17042,15 @@ components:
         id:
           type: string
           description: Adapter attachment `dad_` id used by get, update, and remove; stale ids never address a replacement after remove and re-add.
+        servingState:
+          type: string
+          readOnly: true
+          enum:
+            - ADAPTER_SERVING_STATE_INACTIVE
+            - ADAPTER_SERVING_STATE_LOADING
+            - ADAPTER_SERVING_STATE_READY
+            - ADAPTER_SERVING_STATE_FAILED
+          description: Whether the adapter can serve requests right now. INACTIVE means the deployment is stopped, scaled to zero, or being torn down; LOADING means a placed cluster has not finished loading it; READY means every placed cluster serves it; FAILED means a placed cluster failed to load it.
     DE.DeploymentAdapterStatus:
       type: object
       description: Controller-reported load state for an adapter on one deployment cluster.
@@ -17938,6 +17993,31 @@ components:
           type: number
           format: double
           description: Price in USD per one million cached input tokens.
+    DE.SupportedModelUnitPrice:
+      type: object
+      description: Serverless display price in USD per one non-token unit on one request tier.
+      required:
+        - unit
+        - tier
+        - priceUsd
+      properties:
+        unit:
+          enum:
+            - PRICING_UNIT_AUDIO_MINUTE
+            - PRICING_UNIT_MILLION_CHARACTERS
+          type: string
+          description: Billing unit, either one minute of input audio (speech-to-text) or one million input characters (text-to-speech).
+        tier:
+          enum:
+            - PRICING_TIER_STANDARD
+            - PRICING_TIER_BATCH
+            - PRICING_TIER_REALTIME
+          type: string
+          description: Request tier the price applies to, such as synchronous HTTP, batch, or streaming realtime sessions.
+        priceUsd:
+          type: number
+          format: double
+          description: Price in USD per one unit.
     DE.SupportedModel:
       type: object
       description: Curated catalog entry for a platform-supported model.
@@ -18054,6 +18134,12 @@ components:
         pricing:
           $ref: '#/components/schemas/DE.SupportedModelPricing'
           description: Serverless pricing in USD per one million tokens, if available.
+        unitPrices:
+          type: array
+          readOnly: true
+          items:
+            $ref: '#/components/schemas/DE.SupportedModelUnitPrice'
+          description: Serverless prices for usage not measured in tokens, such as minutes of transcribed audio or characters of synthesized speech, ordered by unit then tier. Empty when none are curated; a model priced the same on every tier lists only `PRICING_TIER_STANDARD`.
         familyId:
           type: string
           description: Model family identifier for related catalog entries.
@@ -18844,6 +18930,15 @@ components:
         draftModel:
           type: string
           description: Resource name of the draft model, using `projects/{draftProject}/models/{modelId}`; empty when speculative decoding is not enabled.
+        channels:
+          type: array
+          readOnly: true
+          items:
+            enum:
+              - CONFIG_CHANNEL_STABLE
+              - CONFIG_CHANNEL_RC
+            type: string
+          description: Release channels the revision belongs to, regardless of which channel was listed. `CONFIG_CHANNEL_RC` marks the newest certified revision of its config.
       description: Immutable, user-facing configuration revision that defines how a compatible model runs, including engine and hardware selectors.
     DE.Model:
       description: Custom or derived model registered in a project and backed by versioned weight files.
@@ -21688,11 +21783,9 @@ components:
           description: Name of the GPU cluster.
           type: string
         duration_days:
-          x-stainless-terraform-configurability: computed
           description: Duration in days to keep the cluster running.
           type: integer
         shared_volume:
-          x-stainless-terraform-configurability: computed
           $ref: '#/components/schemas/GPUClustersSharedVolumeCreateRequest'
           description: Inline configuration to create a shared volume with the cluster creation.
         volume_id:
@@ -21703,7 +21796,6 @@ components:
             RESERVED billing types allow you to specify the duration of the cluster reservation via the duration_days field.
             ON_DEMAND billing types will give you ownership of the cluster until you delete it.
             SCHEDULED_CAPACITY billing types allow you to reserve capacity for a scheduled time window. You must specify the reservation_start_time and reservation_end_time with this request.
-          x-stainless-terraform-configurability: computed
           type: string
           enum:
             - RESERVED
@@ -23916,21 +24008,20 @@ components:
       properties:
         model:
           description: >
-            The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M - canopylabs/orpheus-3b-0.1-ft
-          example: canopylabs/orpheus-3b-0.1-ft
+            The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M
+          example: hexgrad/Kokoro-82M
           anyOf:
             - type: string
               enum:
                 - cartesia/sonic
                 - hexgrad/Kokoro-82M
-                - canopylabs/orpheus-3b-0.1-ft
             - type: string
         input:
           type: string
           description: Input text to generate the audio for
         voice:
           description: >
-            The voice to use for generating the audio. The voices supported are different for each model. For eg - for canopylabs/orpheus-3b-0.1-ft, one of the voices supported is tara, for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick". <br> <br> You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices). <br> <br> `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
+            The voice to use for generating the audio. The voices supported are different for each model. For eg - for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick". <br> <br> You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices). <br> <br> `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
           type: string
         response_format:
           type: string
@@ -23948,7 +24039,7 @@ components:
           example: en
         response_encoding:
           type: string
-          description: Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Orpheus, Kokoro, and Minimax models always return pcm_s16le regardless of this setting.
+          description: Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Kokoro and Minimax models always return pcm_s16le regardless of this setting.
           default: pcm_f32le
           enum:
             - pcm_f32le
@@ -23958,7 +24049,7 @@ components:
         sample_rate:
           type: integer
           default: 44100
-          description: Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Orpheus and Kokoro models always output at 24000 Hz regardless of this setting.
+          description: Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Kokoro models always output at 24000 Hz regardless of this setting.
         bit_rate:
           type: integer
           description: Bitrate of the MP3 audio output in bits per second. Only applicable when response_format is mp3. Higher values produce better audio quality at larger file sizes. Default is 128000. Currently supported on Cartesia models.
@@ -25951,6 +26042,7 @@ components:
 
     EvaluationTypedRequest:
       type: object
+      deprecated: true
       required:
         - type
         - parameters
@@ -25958,17 +26050,15 @@ components:
         type:
           type: string
           enum: [classify, score, compare]
-          description: The type of evaluation to perform
-          example: 'classify'
         parameters:
           oneOf:
             - $ref: '#/components/schemas/EvaluationClassifyParameters'
             - $ref: '#/components/schemas/EvaluationScoreParameters'
             - $ref: '#/components/schemas/EvaluationCompareParameters'
-          description: Type-specific parameters for the evaluation
 
     EvaluationClassifyParameters:
       type: object
+      deprecated: true
       required:
         - judge
         - labels
@@ -25982,24 +26072,19 @@ components:
           items:
             type: string
           minItems: 2
-          description: List of possible classification labels
-          example: ['yes', 'no']
         pass_labels:
           type: array
           items:
             type: string
           minItems: 1
-          description: List of labels that are considered passing
-          example: ['yes']
         model_to_evaluate:
           $ref: '#/components/schemas/EvaluationModelOrString'
         input_data_file_path:
           type: string
-          description: Data file ID
-          example: 'file-1234-aefd'
 
     EvaluationScoreParameters:
       type: object
+      deprecated: true
       required:
         - judge
         - min_score
@@ -26011,25 +26096,18 @@ components:
           $ref: '#/components/schemas/EvaluationJudgeModelConfig'
         min_score:
           type: number
-          example: 0.0
-          description: Minimum possible score
         max_score:
           type: number
-          example: 10.0
-          description: Maximum possible score
         pass_threshold:
           type: number
-          example: 7.0
-          description: Score threshold for passing
         model_to_evaluate:
           $ref: '#/components/schemas/EvaluationModelOrString'
         input_data_file_path:
           type: string
-          example: 'file-01234567890123456789'
-          description: Data file ID
 
     EvaluationCompareParameters:
       type: object
+      deprecated: true
       required:
         - judge
         - input_data_file_path
@@ -26037,31 +26115,22 @@ components:
         judge:
           $ref: '#/components/schemas/EvaluationJudgeModelConfig'
         model_a:
-          description: >
-            Either an EvaluationModelRequest for generation or a string column name from the dataset (when responses are pre-generated). When both model_a and model_b are EvaluationModelRequest objects, their inference runs execute in parallel to reduce total wall-clock time.
           oneOf:
             - $ref: '#/components/schemas/EvaluationModelRequest'
             - type: string
-              description: Column name in the input data containing pre-generated responses
         model_b:
-          description: >
-            Either an EvaluationModelRequest for generation or a string column name from the dataset (when responses are pre-generated). When both model_a and model_b are EvaluationModelRequest objects, their inference runs execute in parallel to reduce total wall-clock time.
           oneOf:
             - $ref: '#/components/schemas/EvaluationModelRequest'
             - type: string
-              description: Column name in the input data containing pre-generated responses
         input_data_file_path:
           type: string
-          description: Data file ID
-          example: 'file-01234567890123456789'
         disable_position_bias_correction:
           type: boolean
           default: false
-          description: >
-            When false (default), the judge runs twice per sample: once with model A's response first (original order) and once with model B's response first (flipped order). The two verdicts are reconciled to cancel out position bias. When true, only the original-order pass is run, halving judge cost and latency at the expense of position-bias correction. The result file will not contain flipped-order judge fields when this is true.
 
     EvaluationJudgeModelConfig:
       type: object
+      deprecated: true
       required:
         - model
         - system_template
@@ -26069,53 +26138,35 @@ components:
       properties:
         model:
           type: string
-          description: Name of the judge model
-          example: 'Qwen/Qwen3.5-9B'
         system_template:
           type: string
-          description: System prompt template for the judge
-          example: 'Imagine you are a helpful assistant'
         model_source:
           type: string
-          description: >
-            Source of the judge model inference: - `serverless`: Together's shared serverless inference API. Default concurrency: 25 workers. - `dedicated`: A Together dedicated deployment endpoint. Default concurrency: 5 workers
-              (minimum enforced even if num_workers is set lower).
-            - `external`: An external inference API (e.g. OpenAI, Anthropic, Google, OpenRouter).
-              Requires `external_api_token` and `external_base_url`. Default concurrency: 2 workers
-              for first-party APIs, 20 for proxy/aggregator endpoints.
           enum: [serverless, dedicated, external]
         external_api_token:
           type: string
-          description: "Bearer/API token for the external judge model provider. Required when model_source is 'external'."
         external_base_url:
           type: string
-          description: "Base URL of the external inference API for the judge. Must be OpenAI-compatible. Required when model_source is 'external'."
         num_workers:
           type: integer
           minimum: 1
-          description: >
-            Number of concurrent inference workers for the judge. Overrides the source-specific default (serverless: 25, dedicated: 5, external: 2–20). For dedicated endpoints the value is clamped to a minimum of 5 regardless of what is set here.
-          example: 5
         max_tokens:
           type: integer
           minimum: 1
-          description: "Maximum number of tokens the judge model may generate. Defaults to 32768 if omitted. Set higher for reasoning judges (e.g. o-series, Gemini) that spend tokens on internal chain-of-thought before emitting the verdict JSON."
-          example: 8192
         temperature:
           type: number
           minimum: 0
           maximum: 2
-          description: "Sampling temperature for the judge model. Defaults to 0.05 if omitted."
-          example: 0.0
 
     EvaluationModelOrString:
+      deprecated: true
       oneOf:
         - type: string
-          description: Column name in the input dataset containing pre-generated responses
         - $ref: '#/components/schemas/EvaluationModelRequest'
 
     EvaluationModelRequest:
       type: object
+      deprecated: true
       required:
         - model
         - max_tokens
@@ -26126,101 +26177,65 @@ components:
       properties:
         model:
           type: string
-          description: Name of the model to evaluate
-          example: 'Qwen/Qwen3.5-9B'
         max_tokens:
           type: integer
           minimum: 1
-          description: Maximum number of tokens to generate.
-          example: 512
         temperature:
           type: number
           minimum: 0
           maximum: 2
-          description: Sampling temperature for generation.
-          example: 0.7
         system_template:
           type: string
-          description: System prompt template. Supports Jinja2 variables referencing dataset columns.
-          example: 'You are a helpful assistant.'
         input_template:
           type: string
-          description: User message template. Supports Jinja2 variables referencing dataset columns.
-          example: 'Please answer the following question: {{ question }}'
         model_source:
           type: string
-          description: >
-            Source of the model inference: - `serverless`: Together's shared serverless inference API. Default concurrency: 25 workers. - `dedicated`: A Together dedicated deployment endpoint. Default concurrency: 5 workers
-              (minimum enforced even if num_workers is set lower). Authentication uses the requesting
-              user's Together API token automatically.
-            - `external`: An external inference API (e.g. OpenAI, Anthropic, Google, OpenRouter).
-              Requires `external_api_token` and `external_base_url`. Default concurrency: 2 workers
-              for first-party APIs (OpenAI, Anthropic, Google), 20 for proxy/aggregator endpoints.
           enum: [serverless, dedicated, external]
         external_api_token:
           type: string
-          description: "Bearer/API token for the external model provider. Required when model_source is 'external'."
         external_base_url:
           type: string
-          description: "Base URL of the external inference API. Must be OpenAI-compatible. Required when model_source is 'external'."
         num_workers:
           type: integer
           minimum: 1
-          description: >
-            Number of concurrent inference workers. Overrides the source-specific default (serverless: 25, dedicated: 5, external: 2–20). For dedicated endpoints the value is clamped to a minimum of 5 regardless of what is set here.
-          example: 5
 
     EvaluationResponse:
       type: object
+      deprecated: true
       properties:
         workflow_id:
           type: string
-          description: The ID of the created evaluation job
-          example: 'eval-1234-1244513'
         status:
           type: string
           enum: [pending]
-          description: Initial status of the job
 
     EvaluationJob:
       type: object
+      deprecated: true
       properties:
         workflow_id:
           type: string
-          description: The evaluation job ID
-          example: 'eval-1234aedf'
         type:
           type: string
           enum: [classify, score, compare]
-          description: The type of evaluation
-          example: classify
         owner_id:
           type: string
-          description: ID of the job owner (admin only)
         status:
           type: string
           enum: [pending, queued, running, completed, error, user_error]
-          description: Current status of the job
-          example: completed
         status_updates:
           type: array
           items:
             $ref: '#/components/schemas/EvaluationJobStatusUpdate'
-          description: History of status updates (admin only)
         parameters:
           type: object
-          description: The parameters used for this evaluation
           additionalProperties: true
         created_at:
           type: string
           format: date-time
-          description: When the job was created
-          example: '2025-07-23T17:10:04.837888Z'
         updated_at:
           type: string
           format: date-time
-          description: When the job was last updated
-          example: '2025-07-23T17:10:04.837888Z'
         results:
           oneOf:
             - $ref: '#/components/schemas/EvaluationClassifyResults'
@@ -26231,59 +26246,43 @@ components:
                 error:
                   type: string
           nullable: true
-          description: Results of the evaluation (when completed)
 
     EvaluationJobStatusUpdate:
       type: object
+      deprecated: true
       properties:
         status:
           type: string
-          description: The status at this update
-          example: pending
         message:
           type: string
-          description: Additional message for this update
-          example: Job is pending evaluation
         timestamp:
           type: string
           format: date-time
-          description: When this update occurred
-          example: '2025-07-23T17:10:04.837888Z'
 
     EvaluationClassifyResults:
       type: object
+      deprecated: true
       properties:
         generation_fail_count:
           type: number
           nullable: true
-          description: Number of failed generations.
-          example: 0
         judge_fail_count:
           type: number
           nullable: true
-          description: Number of failed judge generations
-          example: 0
         invalid_label_count:
           type: number
           nullable: true
-          description: Number of invalid labels
-          example: 0
         result_file_id:
           type: string
-          description: Data File ID
-          example: file-1234-aefd
         pass_percentage:
           type: number
           nullable: true
-          description: Pecentage of pass labels.
-          example: 10
         label_counts:
           type: string
-          description: JSON string representing label counts
-          example: '{"yes": 10, "no": 0}'
 
     EvaluationScoreResults:
       type: object
+      deprecated: true
       properties:
         aggregated_scores:
           type: object
@@ -26297,51 +26296,34 @@ components:
         generation_fail_count:
           type: number
           nullable: true
-          description: Number of failed generations.
-          example: 0
         judge_fail_count:
           type: number
           nullable: true
-          description: Number of failed judge generations
-          example: 0
         invalid_score_count:
           type: number
-          description: number of invalid scores generated from model
         failed_samples:
           type: number
-          description: number of failed samples generated from model
         result_file_id:
           type: string
-          description: Data File ID
-          example: file-1234-aefd
 
     EvaluationCompareResults:
       type: object
+      deprecated: true
       properties:
         A_wins:
           type: integer
-          description: Number of samples where model A was judged the winner
         B_wins:
           type: integer
-          description: Number of samples where model B was judged the winner
         Ties:
           type: integer
-          description: Number of samples that resulted in a tie score
         generation_fail_count:
           type: number
           nullable: true
-          description: Number of generation failures across model A and model B.
-          example: 0
         judge_fail_count:
           type: number
           nullable: true
-          description: >
-            Number of judge inference failures. In the default two-pass mode (disable_position_bias_correction=false) this is the combined failure count from both the original-order and flipped-order judge passes.
-          example: 0
         result_file_id:
           type: string
-          description: >
-            File ID of the detailed output file. Each row contains the original input fields plus judge outputs. In two-pass mode the file includes both original-order and flipped-order judge fields; in single-pass mode (disable_position_bias_correction=true) only original-order fields are present.
 
     AudioFileBinary:
       type: string
@@ -26519,6 +26501,9 @@ components:
         completed_at:
           type: number
           description: Unix timestamp (seconds) for when the job completed, if finished.
+        estimated_done_at:
+          type: number
+          description: Estimated Unix timestamp (seconds) for when the job is expected to finish. This is an estimate, not a guarantee. It is only returned when creating a video and an estimate is available.
         size:
           type: string
           description: The resolution of the generated video.
@@ -26652,22 +26637,41 @@ components:
           items:
             $ref: "#/components/schemas/ModelMount"
           type: array
+        model_name:
+          description: ModelName is the model this deployment handles traffic for. Defaults to name of the deployment. A value used by one project as a deployment or model name is unavailable to other projects; within a project, any number of deployments may share a model name
+          maxLength: 31
+          minLength: 4
+          type: string
         name:
           description: Name is the unique identifier for your deployment. Must contain lowercase letters, numbers, or hyphens, start with a lowercase letter or number, and be 4-63 characters. It cannot be changed.
           maxLength: 63
           minLength: 4
+          type: string
+        placement_group:
+          description: PlacementGroup co-locates deployments that share this value onto one cluster, so in-cluster traffic between them stays local. A member that cannot co-locate stays pending. Leave empty for no group
           type: string
         port:
           description: Port is the container port your application listens on (e.g., 8080 for web servers). Required if your application serves traffic
           maximum: 65535
           minimum: 1
           type: integer
+        regions:
+          description: Regions confines the deployment to clusters in these regions. Each entry is an exact region or a prefix family like "us-east" that matches every "us-east-*". A deployment that cannot place in any of them stays pending. Empty means any region
+          items:
+            type: string
+          type: array
         storage:
           description: Storage is the amount of ephemeral disk storage to allocate per container instance (e.g., 10 = 10GiB)
           maximum: 400
           type: integer
         termination_grace_period_seconds:
           description: TerminationGracePeriodSeconds is the time in seconds to wait for graceful shutdown before forcefully terminating the replica
+          type: integer
+        traffic_weight:
+          description: TrafficWeight is the deployment's share of its model's traffic, relative to the other deployments of that model.
+          default: 100
+          maximum: 10000
+          minimum: 0
           type: integer
         volumes:
           description: Volumes is a list of volume mounts to attach to the container. Each mount must reference an existing volume by name
@@ -26820,18 +26824,29 @@ components:
           items:
             $ref: "#/components/schemas/ModelMount"
           type: array
+        model_name:
+          description: ModelName is the model the deployment handles traffic for. Equals name unless set
+          type: string
         name:
           description: Name is the name of the deployment
           type: string
         object:
           description: The object type, which is always `deployment`.
           const: deployment
+        placement_group:
+          description: PlacementGroup co-locates deployments that share this value onto one cluster. Empty when the deployment is not in a group
+          type: string
         port:
           description: Port is the container port that the deployment exposes
           type: integer
         ready_replicas:
           description: ReadyReplicas is the current number of replicas that are in the Ready state
           type: integer
+        regions:
+          description: Regions confines the deployment to clusters in these regions (exact region or a prefix family like "us-east"). Empty means any region
+          items:
+            type: string
+          type: array
         replica_events:
           additionalProperties:
             $ref: "#/components/schemas/ReplicaEvent"
@@ -26852,6 +26867,9 @@ components:
           type: integer
         termination_grace_period_seconds:
           description: TerminationGracePeriodSeconds is the time in seconds to wait for graceful shutdown before forcefully terminating the replica
+          type: integer
+        traffic_weight:
+          description: TrafficWeight is the deployment's share of its model's traffic, relative to the other deployments of that model
           type: integer
         updated_at:
           description: UpdatedAt is the ISO8601 timestamp when this deployment was last updated
@@ -26901,12 +26919,20 @@ components:
         max_replicas:
           description: Maximum number of replicas configured for this revision.
           type: integer
+        placement_group:
+          description: Placement group this revision co-locates into. Empty when the revision is not in a group.
+          type: string
         port:
           description: Container port exposed by this revision.
           type: integer
         protocol:
           description: Network protocol served by the deployment revision.
           type: string
+        regions:
+          description: Regions this revision is confined to (exact region or a prefix family like "us-east"). Empty means any region.
+          items:
+            type: string
+          type: array
         capacity_type:
           description: Capacity behavior for replicas above reserved capacity.
           enum:
@@ -27308,22 +27334,40 @@ components:
           items:
             $ref: "#/components/schemas/ModelMount"
           type: array
+        model_name:
+          description: ModelName changes the model this deployment handles traffic for. Can be omitted. Send the deployment name to reset it
+          maxLength: 31
+          minLength: 4
+          type: string
         name:
-          description: Name is the new unique identifier for your deployment. Must contain only alphanumeric characters, underscores, or hyphens (1-100 characters)
+          description: Name is the deployment's current name. Deployment names cannot be changed after creation
           maxLength: 100
           minLength: 1
+          type: string
+        placement_group:
+          description: PlacementGroup co-locates deployments that share this value onto one cluster. A member that cannot co-locate stays pending. Send an empty string to clear the group; omit to leave it unchanged
           type: string
         port:
           description: Port is the container port your application listens on (e.g., 8080 for web servers)
           maximum: 65535
           minimum: 1
           type: integer
+        regions:
+          description: Regions confines the deployment to clusters in these regions (exact region or a prefix family like "us-east"). Send an empty array to clear the region pin; omit to leave it unchanged
+          items:
+            type: string
+          type: array
         storage:
           description: Storage is the amount of ephemeral disk storage to allocate per container instance (e.g., 10 = 10GiB)
           maximum: 400
           type: integer
         termination_grace_period_seconds:
           description: TerminationGracePeriodSeconds is the time in seconds to wait for graceful shutdown before forcefully terminating the replica
+          type: integer
+        traffic_weight:
+          description: TrafficWeight is the deployment's share of its model's traffic, relative to the other deployments of that model.
+          maximum: 10000
+          minimum: 0
           type: integer
         volumes:
           description: Volumes is a list of volume mounts to attach to the container. Replaces all existing volumes.
@@ -27928,6 +27972,7 @@ components:
           description: Opaque cursor for the next page. Empty when this is the last page.
     BillingUsageReport:
       type: object
+      description: Paginated billing usage for one organization and month.
       required:
         - object
         - organization_id
@@ -27941,6 +27986,7 @@ components:
         object:
           type: string
           const: list
+          description: Object type. Always `list`.
         organization_id:
           type: string
           description: ID of the organization the report belongs to.
@@ -27960,6 +28006,7 @@ components:
         currency:
           type: string
           const: USD
+          description: Currency of the reported costs. Always `USD`.
         data:
           type: array
           description: Time windows containing usage line items.
@@ -27971,6 +28018,7 @@ components:
           description: Opaque cursor for the next page; null when this is the last page.
     BillingUsageWindow:
       type: object
+      description: Usage line items for one time window.
       required:
         - date
         - start_time
@@ -27994,8 +28042,20 @@ components:
           items:
             $ref: '#/components/schemas/BillingUsageLineItem'
     BillingUsageLineItem:
+      description: A billing usage line item. The `type` field indicates which fields are present.
+      discriminator:
+        propertyName: type
+        mapping:
+          usage: '#/components/schemas/UsageBillingLineItem'
+          fixed: '#/components/schemas/FixedBillingLineItem'
+      oneOf:
+        - $ref: '#/components/schemas/UsageBillingLineItem'
+        - $ref: '#/components/schemas/FixedBillingLineItem'
+    UsageBillingLineItem:
       type: object
+      description: Metered spend in a billing window.
       required:
+        - type
         - product_name
         - quantity
         - unit_price
@@ -28003,6 +28063,12 @@ components:
         - pricing_dimensions
         - attributes
       properties:
+        type:
+          type: string
+          description: Metered spend.
+          enum:
+            - usage
+          x-stainless-const: true
         product_name:
           type: string
           description: Metronome product name (e.g. 'Serverless Inference - Input Tokens').
@@ -28033,7 +28099,924 @@ components:
           properties:
             type:
               type: string
+              description: Kind of credit covering this line item.
               enum:
                 - PREPAID
                 - POSTPAID
                 - CREDIT
+    FixedBillingLineItem:
+      type: object
+      description: A fixed commitment charge in a billing window, such as a reservation.
+      required:
+        - type
+        - product_name
+        - cost
+        - pricing_dimensions
+        - attributes
+      properties:
+        type:
+          type: string
+          description: A fixed commitment charge, such as a reservation.
+          enum:
+            - fixed
+          x-stainless-const: true
+        product_name:
+          type: string
+          description: Metronome product name (e.g. 'Serverless Inference - Input Tokens').
+        cost:
+          type: string
+          description: Total cost for this line item in USD as a decimal string.
+        pricing_dimensions:
+          type: object
+          description: Rate-determining dimensions (varies by product). Passthrough from Metronome pricing group values.
+          additionalProperties:
+            type: string
+        attributes:
+          type: object
+          description: Resource identifiers for attribution, varying by product.
+          additionalProperties:
+            type: string
+        applied_credit:
+          type: object
+          description: Credit covering this usage. Omitted for uncovered usage.
+          required:
+            - type
+          properties:
+            type:
+              type: string
+              description: Kind of credit covering this line item.
+              enum:
+                - PREPAID
+                - POSTPAID
+                - CREDIT
+        prorated:
+          type: boolean
+          description: True when the line item is one window's share of a fixed commitment spread across its billing period.
+    ResponsesCreateRequest:
+      type: object
+      required:
+        - model
+        - input
+      properties:
+        model:
+          type: string
+          description: Model ID to run inference against (for example `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`, `zai-org/GLM-5.2`, or `deepseek-ai/DeepSeek-V4.1-Flash-1017`), or a dedicated endpoint name when calling `https://api-inference.together.ai/v1/responses`.
+          example: zai-org/GLM-5.3
+        input:
+          description: A prompt string or an array of input items representing the full conversation history. Because requests are stateless, include prior user messages, model `output` items, and any tool outputs on each follow-up request.
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                $ref: '#/components/schemas/ResponsesInputItem'
+          example: Explain what a mixture-of-experts model is in two sentences.
+        instructions:
+          type: string
+          nullable: true
+          description: System-level instructions inserted before the conversation `input`.
+          example: Answer concisely.
+        max_output_tokens:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: Upper bound on the number of generated tokens, including reasoning tokens.
+          example: 1024
+        temperature:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 2
+          nullable: true
+          description: Sampling temperature between 0 and 2. Higher values increase randomness.
+          example: 1
+        top_p:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          nullable: true
+          description: Nucleus sampling threshold between 0 and 1.
+          example: 1
+        stream:
+          type: boolean
+          default: false
+          description: When `true`, streams Server-Sent Events (`text/event-stream`) as output items are generated instead of returning a single JSON response.
+        tools:
+          type: array
+          description: Client-executed tools the model may call. Hosted server-side tools (such as `file_search`, `code_interpreter`, `image_generation`, `computer_use_preview`, and remote `mcp` URLs) are not supported.
+          items:
+            $ref: '#/components/schemas/ResponsesTool'
+        tool_choice:
+          $ref: '#/components/schemas/ResponsesToolChoice'
+        parallel_tool_calls:
+          type: boolean
+          default: true
+          description: Whether the model may emit multiple tool calls in a single response turn.
+        text:
+          $ref: '#/components/schemas/ResponsesTextConfig'
+        reasoning:
+          $ref: '#/components/schemas/ResponsesReasoningConfig'
+        include:
+          type: array
+          description: Additional fields to include in the response output. Passing `reasoning.encrypted_content` returns a base64-encoded copy of the reasoning text on `reasoning` items for stateless multi-turn replay (not encrypted).
+          items:
+            type: string
+            enum:
+              - reasoning.encrypted_content
+        prompt_cache_key:
+          type: string
+          nullable: true
+          description: Stable routing key (such as a conversation or session ID) used to route related requests together and improve automatic prefix cache hit rates.
+        frequency_penalty:
+          type: number
+          format: float
+          minimum: -2
+          maximum: 2
+          nullable: true
+          description: Penalty applied to tokens based on their existing frequency in the generated text.
+        presence_penalty:
+          type: number
+          format: float
+          minimum: -2
+          maximum: 2
+          nullable: true
+          description: Penalty applied to tokens that have already appeared in the generated text.
+        top_logprobs:
+          type: integer
+          minimum: 0
+          maximum: 20
+          nullable: true
+          description: Number of most likely tokens to return log probabilities for at each position.
+        truncation:
+          type: string
+          enum:
+            - disabled
+            - auto
+          default: disabled
+          description: Context truncation strategy when input approaches the model context window.
+        metadata:
+          type: object
+          nullable: true
+          maxProperties: 16
+          description: Up to 16 string key-value pairs echoed back on the response object.
+          additionalProperties:
+            type: string
+        store:
+          type: boolean
+          default: false
+          description: Accepted for OpenAI SDK compatibility. Together serves Responses statelessly and does not persist responses even when `store` is `true`.
+    ResponsesInputItem:
+      description: An item in the conversation history passed to `input`.
+      oneOf:
+        - $ref: '#/components/schemas/ResponsesInputMessage'
+        - $ref: '#/components/schemas/ResponsesReasoningItem'
+        - $ref: '#/components/schemas/ResponsesFunctionCall'
+        - $ref: '#/components/schemas/ResponsesFunctionCallOutput'
+        - $ref: '#/components/schemas/ResponsesCustomToolCall'
+        - $ref: '#/components/schemas/ResponsesCustomToolCallOutput'
+        - $ref: '#/components/schemas/ResponsesToolSearchCall'
+        - $ref: '#/components/schemas/ResponsesToolSearchOutput'
+    ResponsesInputMessage:
+      type: object
+      required:
+        - role
+        - content
+      properties:
+        type:
+          type: string
+          enum:
+            - message
+          description: Optional item type discriminator (`message`).
+        role:
+          type: string
+          enum:
+            - user
+            - assistant
+            - system
+            - developer
+          description: Message role.
+        content:
+          description: Message text or an array of structured content parts.
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                $ref: '#/components/schemas/ResponsesInputContentPart'
+    ResponsesInputContentPart:
+      description: A text or image part inside a message or tool output.
+      oneOf:
+        - type: object
+          required:
+            - type
+            - text
+          properties:
+            type:
+              type: string
+              enum:
+                - input_text
+                - output_text
+            text:
+              type: string
+              description: Text content of the message part.
+        - type: object
+          required:
+            - type
+            - image_url
+          properties:
+            type:
+              type: string
+              enum:
+                - input_image
+            image_url:
+              type: string
+              description: HTTPS URL or base64 data URI of the image (supported on multimodal models such as `zai-org/GLM-5.3-Flash` and `deepseek-ai/DeepSeek-V4.1-Flash-1017`).
+            detail:
+              type: string
+              enum:
+                - auto
+                - low
+                - high
+              description: Optional image detail hint.
+    ResponsesTool:
+      description: A tool definition available to the model.
+      oneOf:
+        - $ref: '#/components/schemas/ResponsesFunctionTool'
+        - $ref: '#/components/schemas/ResponsesCustomTool'
+        - $ref: '#/components/schemas/ResponsesToolSearchTool'
+        - $ref: '#/components/schemas/ResponsesNamespaceTool'
+    ResponsesFunctionTool:
+      type: object
+      required:
+        - type
+        - name
+      properties:
+        type:
+          type: string
+          enum:
+            - function
+        name:
+          type: string
+          description: Function name the model will call.
+        description:
+          type: string
+          description: Description of what the function does and when to call it.
+        parameters:
+          type: object
+          description: JSON Schema object describing the function arguments.
+          additionalProperties: true
+        strict:
+          type: boolean
+          nullable: true
+          description: Whether to enforce strict JSON Schema adherence on generated arguments.
+    ResponsesCustomTool:
+      type: object
+      required:
+        - type
+        - name
+      properties:
+        type:
+          type: string
+          enum:
+            - custom
+        name:
+          type: string
+          description: Custom freeform tool name (for example `apply_patch`).
+        description:
+          type: string
+          description: Description of the custom tool.
+        format:
+          description: Optional output format constraint for the freeform tool input (`text` or a `grammar` definition).
+          oneOf:
+            - type: object
+              required:
+                - type
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - text
+            - type: object
+              required:
+                - type
+                - syntax
+                - definition
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - grammar
+                syntax:
+                  type: string
+                  enum:
+                    - lark
+                    - regex
+                definition:
+                  type: string
+    ResponsesToolSearchTool:
+      type: object
+      description: Declares a client-executed deferred tool discovery tool. When the model emits a `tool_search_call`, the client resolves matching schemas locally and returns them in a `tool_search_output` item on the next turn.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - tool_search
+        execution:
+          type: string
+          enum:
+            - client
+          default: client
+          description: Must be `client`; server-hosted tool search is not supported.
+        description:
+          type: string
+          description: Optional description of the client search tool.
+        parameters:
+          type: object
+          description: Optional JSON Schema for the search query arguments.
+          additionalProperties: true
+    ResponsesNamespaceTool:
+      type: object
+      description: Groups related function tools under a shared namespace (such as an MCP server name). Function calls preserve the `namespace` field on the emitted `function_call` item.
+      required:
+        - type
+        - name
+        - tools
+      properties:
+        type:
+          type: string
+          enum:
+            - namespace
+        name:
+          type: string
+          description: Namespace identifier.
+        description:
+          type: string
+          description: Optional description of the tool namespace.
+        tools:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponsesFunctionTool'
+    ResponsesToolChoice:
+      description: Controls whether and which tool the model calls (`auto`, `required`, `none`, or a specific named function).
+      oneOf:
+        - type: string
+          enum:
+            - auto
+            - required
+            - none
+        - type: object
+          required:
+            - type
+            - name
+          properties:
+            type:
+              type: string
+              enum:
+                - function
+            name:
+              type: string
+              description: Name of the function tool the model must call.
+    ResponsesTextConfig:
+      type: object
+      description: Controls the format and verbosity of generated text output.
+      properties:
+        format:
+          oneOf:
+            - type: object
+              required:
+                - type
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - text
+            - type: object
+              required:
+                - type
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - json_object
+            - type: object
+              required:
+                - type
+                - name
+                - schema
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - json_schema
+                name:
+                  type: string
+                  description: Name identifying the JSON schema.
+                description:
+                  type: string
+                  description: Optional description of the expected output schema.
+                schema:
+                  type: object
+                  description: JSON Schema constraining the model output.
+                  additionalProperties: true
+                strict:
+                  type: boolean
+                  description: Whether to enforce strict schema conformance.
+        verbosity:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: Optional output verbosity hint.
+    ResponsesReasoningConfig:
+      type: object
+      description: Reasoning configuration for reasoning-capable models. Exact effort behavior depends on the selected model's chat template.
+      properties:
+        effort:
+          type: string
+          nullable: true
+          enum:
+            - none
+            - minimal
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          description: Controls how much reasoning effort the model applies.
+        summary:
+          type: string
+          nullable: true
+          enum:
+            - auto
+            - concise
+            - detailed
+          description: Accepted for OpenAI SDK compatibility. Together returns full reasoning text in `reasoning.content` and leaves `reasoning.summary` empty.
+    ResponsesObject:
+      type: object
+      required:
+        - id
+        - object
+        - created_at
+        - status
+        - model
+        - output
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the response.
+          example: resp_01a24252-8fc2-7322-9779-7a1a0d217dcb
+        object:
+          type: string
+          const: response
+          description: Object type, always `response`.
+        created_at:
+          type: integer
+          description: Unix timestamp (in seconds) when the response was created.
+        completed_at:
+          type: integer
+          nullable: true
+          description: Unix timestamp (in seconds) when the response completed.
+        status:
+          type: string
+          enum:
+            - completed
+            - incomplete
+            - failed
+            - in_progress
+            - queued
+            - cancelled
+          description: Terminal or in-progress status of the response.
+        error:
+          type: object
+          nullable: true
+          description: Error object populated when `status` is `failed`.
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+        incomplete_details:
+          type: object
+          nullable: true
+          description: Details explaining why a response ended with `status` set to `incomplete` (for example `max_output_tokens`).
+          properties:
+            reason:
+              type: string
+        model:
+          type: string
+          description: Model ID that generated the response.
+        output:
+          type: array
+          description: Ordered list of output items generated by the model (reasoning, messages, and tool calls).
+          items:
+            $ref: '#/components/schemas/ResponsesOutputItem'
+        instructions:
+          type: string
+          nullable: true
+          description: System instructions echoed from the request, if provided.
+        max_output_tokens:
+          type: integer
+          nullable: true
+          description: Maximum output token limit echoed from the request.
+        parallel_tool_calls:
+          type: boolean
+          description: Whether parallel tool calls were enabled.
+        reasoning:
+          $ref: '#/components/schemas/ResponsesReasoningConfig'
+        temperature:
+          type: number
+          format: float
+          nullable: true
+        top_p:
+          type: number
+          format: float
+          nullable: true
+        text:
+          $ref: '#/components/schemas/ResponsesTextConfig'
+        tool_choice:
+          $ref: '#/components/schemas/ResponsesToolChoice'
+        tools:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponsesTool'
+        truncation:
+          type: string
+          nullable: true
+        store:
+          type: boolean
+          example: false
+          description: Always stateless on Together; responses are not stored server-side.
+        background:
+          type: boolean
+          example: false
+          description: Always `false` on Together; background execution is not supported.
+        usage:
+          $ref: '#/components/schemas/ResponsesUsage'
+        metadata:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: string
+        prompt_cache_key:
+          type: string
+          nullable: true
+        service_tier:
+          type: string
+          nullable: true
+        frequency_penalty:
+          type: number
+          format: float
+          nullable: true
+        presence_penalty:
+          type: number
+          format: float
+          nullable: true
+        top_logprobs:
+          type: integer
+          nullable: true
+    ResponsesOutputItem:
+      description: An output item generated by the model.
+      oneOf:
+        - $ref: '#/components/schemas/ResponsesOutputMessage'
+        - $ref: '#/components/schemas/ResponsesReasoningItem'
+        - $ref: '#/components/schemas/ResponsesFunctionCall'
+        - $ref: '#/components/schemas/ResponsesCustomToolCall'
+        - $ref: '#/components/schemas/ResponsesToolSearchCall'
+    ResponsesOutputMessage:
+      type: object
+      required:
+        - type
+        - id
+        - role
+        - content
+      properties:
+        type:
+          type: string
+          enum:
+            - message
+        id:
+          type: string
+        role:
+          type: string
+          enum:
+            - assistant
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - incomplete
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponsesOutputText'
+    ResponsesOutputText:
+      type: object
+      required:
+        - type
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - output_text
+        text:
+          type: string
+          description: Generated text content.
+        annotations:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    ResponsesReasoningItem:
+      type: object
+      required:
+        - type
+        - id
+      properties:
+        type:
+          type: string
+          enum:
+            - reasoning
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - incomplete
+        summary:
+          type: array
+          description: Reasoning summary parts (always empty on Together).
+          items:
+            type: object
+            additionalProperties: true
+        content:
+          type: array
+          description: Full reasoning text parts emitted by reasoning-capable models.
+          items:
+            type: object
+            required:
+              - type
+              - text
+            properties:
+              type:
+                type: string
+                enum:
+                  - reasoning_text
+              text:
+                type: string
+        encrypted_content:
+          type: string
+          nullable: true
+          description: Base64-encoded copy of the reasoning text returned when `include` contains `reasoning.encrypted_content`. Can be replayed on subsequent turns in stateless conversations.
+    ResponsesFunctionCall:
+      type: object
+      required:
+        - type
+        - call_id
+        - name
+        - arguments
+      properties:
+        type:
+          type: string
+          enum:
+            - function_call
+        id:
+          type: string
+        call_id:
+          type: string
+          description: Call identifier to match with the corresponding `function_call_output` item.
+        name:
+          type: string
+          description: Name of the function to invoke.
+        namespace:
+          type: string
+          nullable: true
+          description: Namespace of the tool when declared inside a `namespace` tool group.
+        arguments:
+          type: string
+          description: JSON-encoded string of function arguments.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - incomplete
+    ResponsesFunctionCallOutput:
+      type: object
+      required:
+        - type
+        - call_id
+        - output
+      properties:
+        type:
+          type: string
+          enum:
+            - function_call_output
+        call_id:
+          type: string
+          description: Identifier matching the prior `function_call.call_id`.
+        output:
+          description: Result of executing the function, as a string or array of text/image content parts.
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                $ref: '#/components/schemas/ResponsesInputContentPart'
+    ResponsesCustomToolCall:
+      type: object
+      required:
+        - type
+        - call_id
+        - name
+        - input
+      properties:
+        type:
+          type: string
+          enum:
+            - custom_tool_call
+        id:
+          type: string
+        call_id:
+          type: string
+          description: Call identifier to match with the corresponding `custom_tool_call_output` item.
+        name:
+          type: string
+          description: Name of the custom tool to invoke.
+        input:
+          type: string
+          description: Raw freeform input string generated for the custom tool.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - incomplete
+    ResponsesCustomToolCallOutput:
+      type: object
+      required:
+        - type
+        - call_id
+        - output
+      properties:
+        type:
+          type: string
+          enum:
+            - custom_tool_call_output
+        call_id:
+          type: string
+          description: Identifier matching the prior `custom_tool_call.call_id`.
+        output:
+          type: string
+          description: Result of executing the custom tool.
+    ResponsesToolSearchCall:
+      type: object
+      required:
+        - type
+        - call_id
+      properties:
+        type:
+          type: string
+          enum:
+            - tool_search_call
+        id:
+          type: string
+        call_id:
+          type: string
+          description: Call identifier to match with the corresponding `tool_search_output` item.
+        execution:
+          type: string
+          enum:
+            - client
+        arguments:
+          type: object
+          description: Search query arguments generated by the model.
+          additionalProperties: true
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - incomplete
+    ResponsesToolSearchOutput:
+      type: object
+      required:
+        - type
+        - call_id
+        - tools
+      properties:
+        type:
+          type: string
+          enum:
+            - tool_search_output
+        call_id:
+          type: string
+          description: Identifier matching the prior `tool_search_call.call_id`.
+        execution:
+          type: string
+          enum:
+            - client
+        status:
+          type: string
+          enum:
+            - completed
+            - incomplete
+        tools:
+          type: array
+          description: Matching tool definitions discovered by the client to load for the next turn.
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/ResponsesFunctionTool'
+              - $ref: '#/components/schemas/ResponsesNamespaceTool'
+    ResponsesUsage:
+      type: object
+      nullable: true
+      required:
+        - input_tokens
+        - output_tokens
+        - total_tokens
+      properties:
+        input_tokens:
+          type: integer
+          description: Total input tokens processed, including cached tokens.
+        input_tokens_details:
+          type: object
+          properties:
+            cached_tokens:
+              type: integer
+              description: Input tokens served from Together's automatic prefix cache.
+            cache_write_tokens:
+              type: integer
+              description: Input tokens written to the prefix cache.
+        output_tokens:
+          type: integer
+          description: Total generated tokens, including reasoning tokens.
+        output_tokens_details:
+          type: object
+          properties:
+            reasoning_tokens:
+              type: integer
+              description: Reasoning tokens included in `output_tokens`.
+        total_tokens:
+          type: integer
+          description: Sum of `input_tokens` and `output_tokens`.
+    ResponsesStreamEvent:
+      type: object
+      description: |
+        Server-Sent Event emitted when `stream` is `true`. Streams start with `response.created` and `response.in_progress`, emit item and delta events (`response.output_item.added`, `response.content_part.added`, `response.output_text.delta`, `response.reasoning_text.delta`, `response.function_call_arguments.delta`, `response.output_text.done`, `response.reasoning_text.done`, `response.function_call_arguments.done`, `response.content_part.done`, `response.output_item.done`), and end with a terminal event (`response.completed`, `response.incomplete`, `response.failed`, or `error`).
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - response.created
+            - response.in_progress
+            - response.completed
+            - response.incomplete
+            - response.failed
+            - response.output_item.added
+            - response.output_item.done
+            - response.content_part.added
+            - response.content_part.done
+            - response.output_text.delta
+            - response.output_text.done
+            - response.reasoning_text.delta
+            - response.reasoning_text.done
+            - response.function_call_arguments.delta
+            - response.function_call_arguments.done
+            - error
+          description: Streaming event type.
+        sequence_number:
+          type: integer
+          description: Monotonically increasing sequence number for events in the stream.
+        response:
+          $ref: '#/components/schemas/ResponsesObject'
+        output_index:
+          type: integer
+          description: Index of the output item in `response.output`.
+        content_index:
+          type: integer
+          description: Index of the content part within the output item.
+        item_id:
+          type: string
+          description: Identifier of the output item this event applies to.
+        item:
+          $ref: '#/components/schemas/ResponsesOutputItem'
+        part:
+          type: object
+          description: Content part object for `content_part.added` and `content_part.done` events.
+          additionalProperties: true
+        delta:
+          type: string
+          description: Incremental text, reasoning text, or function-call argument chunk.
+        text:
+          type: string
+          description: Final text for `output_text.done` or `reasoning_text.done` events.
+        arguments:
+          type: string
+          description: Final JSON-encoded arguments string for `function_call_arguments.done` events.

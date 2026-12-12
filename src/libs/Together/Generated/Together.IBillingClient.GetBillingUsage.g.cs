@@ -1,19 +1,19 @@
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace Together
 {
     public partial interface IBillingClient
     {
         /// <summary>
         /// Get billing usage<br/>
-        /// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+        /// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
         /// </summary>
         /// <param name="month">
         /// Billing month in YYYY-MM format. Defaults to the current month, which returns data through yesterday (daily) or the last completed hour (hourly).
         /// </param>
-        /// <param name="organizationId">
-        /// Organization to report on. Usage is always reported for the organization that owns the API key, so this is optional; supplying an ID that is not that organization returns 403.
-        /// </param>
+        /// <param name="organizationId"></param>
         /// <param name="granularity">
         /// Time window size for rows. 'hour' returns ~24x more rows than 'day'.<br/>
         /// Default Value: day
@@ -28,18 +28,6 @@ namespace Together
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
-        /// <remarks>
-        /// from together import Together<br/>
-        /// client = Together()<br/>
-        /// # The SDK has no dedicated method for this endpoint yet, so call it with<br/>
-        /// # the client's generic GET helper.<br/>
-        /// usage = client.get(<br/>
-        ///     "/v1/billing/usage",<br/>
-        ///     cast_to=object,<br/>
-        ///     options={"params": {"month": "2026-06", "granularity": "day"}},<br/>
-        /// )<br/>
-        /// print(usage)
-        /// </remarks>
         global::System.Threading.Tasks.Task<global::Together.BillingUsageReport> GetBillingUsageAsync(
             string? month = default,
             string? organizationId = default,
@@ -50,14 +38,12 @@ namespace Together
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get billing usage<br/>
-        /// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+        /// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
         /// </summary>
         /// <param name="month">
         /// Billing month in YYYY-MM format. Defaults to the current month, which returns data through yesterday (daily) or the last completed hour (hourly).
         /// </param>
-        /// <param name="organizationId">
-        /// Organization to report on. Usage is always reported for the organization that owns the API key, so this is optional; supplying an ID that is not that organization returns 403.
-        /// </param>
+        /// <param name="organizationId"></param>
         /// <param name="granularity">
         /// Time window size for rows. 'hour' returns ~24x more rows than 'day'.<br/>
         /// Default Value: day
@@ -72,18 +58,6 @@ namespace Together
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
-        /// <remarks>
-        /// from together import Together<br/>
-        /// client = Together()<br/>
-        /// # The SDK has no dedicated method for this endpoint yet, so call it with<br/>
-        /// # the client's generic GET helper.<br/>
-        /// usage = client.get(<br/>
-        ///     "/v1/billing/usage",<br/>
-        ///     cast_to=object,<br/>
-        ///     options={"params": {"month": "2026-06", "granularity": "day"}},<br/>
-        /// )<br/>
-        /// print(usage)
-        /// </remarks>
         global::System.Threading.Tasks.Task<global::Together.AutoSDKHttpResponse<global::Together.BillingUsageReport>> GetBillingUsageAsResponseAsync(
             string? month = default,
             string? organizationId = default,

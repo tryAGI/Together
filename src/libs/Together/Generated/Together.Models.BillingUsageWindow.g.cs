@@ -4,7 +4,7 @@
 namespace Together
 {
     /// <summary>
-    ///
+    /// Usage line items for one time window.
     /// </summary>
     public sealed partial class BillingUsageWindow
     {
