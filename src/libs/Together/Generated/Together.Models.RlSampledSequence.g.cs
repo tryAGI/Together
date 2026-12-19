@@ -49,6 +49,12 @@ namespace Together
         public string? RoutedExpertsKey { get; set; }
 
         /// <summary>
+        /// Names everything captured while generating this sequence: its MoE routing (with `return_routed_experts`), stability information (with `capture_stability_info`), or both. Present whenever anything was captured, and equal to `routed_experts_key` whenever routing was. Treat it as opaque and relay it unchanged: when the sequence's `routed_experts_key` is present, in `TrainingSample.routed_experts_key` to replay this sequence's expert selection during training; when stability information was captured, in a `TrainingSample.stability_info_segments` entry to train with LOSS_TYPE_SCORE_CENTERING against the distribution this sequence was sampled from.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("capture_key")]
+        public string? CaptureKey { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +81,9 @@ namespace Together
         /// <param name="routedExpertsKey">
         /// Opaque key for reusing this sequence's expert selections during training. Pass it unchanged with the corresponding training sample. Absent for non-mixture-of-experts models or when `return_routed_experts` is disabled.
         /// </param>
+        /// <param name="captureKey">
+        /// Names everything captured while generating this sequence: its MoE routing (with `return_routed_experts`), stability information (with `capture_stability_info`), or both. Present whenever anything was captured, and equal to `routed_experts_key` whenever routing was. Treat it as opaque and relay it unchanged: when the sequence's `routed_experts_key` is present, in `TrainingSample.routed_experts_key` to replay this sequence's expert selection during training; when stability information was captured, in a `TrainingSample.stability_info_segments` entry to train with LOSS_TYPE_SCORE_CENTERING against the distribution this sequence was sampled from.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -83,13 +92,15 @@ namespace Together
             global::Together.RlStopReason stopReason,
             int promptCacheHitTokens,
             global::System.Collections.Generic.IList<double>? logprobs,
-            string? routedExpertsKey)
+            string? routedExpertsKey,
+            string? captureKey)
         {
             this.Tokens = tokens ?? throw new global::System.ArgumentNullException(nameof(tokens));
             this.Logprobs = logprobs;
             this.StopReason = stopReason;
             this.PromptCacheHitTokens = promptCacheHitTokens;
             this.RoutedExpertsKey = routedExpertsKey;
+            this.CaptureKey = captureKey;
         }
 
         /// <summary>

@@ -101,6 +101,12 @@ namespace Together
         public string? ActiveRolloutId { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ipAllowlist")]
+        public global::Together.DeIPAllowlist? IpAllowlist { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -134,6 +140,7 @@ namespace Together
         /// ID of the currently active rollout in an in-flight state, including paused.<br/>
         /// Included only in responses
         /// </param>
+        /// <param name="ipAllowlist"></param>
         /// <param name="id">
         /// Unique endpoint identifier.<br/>
         /// Included only in responses
@@ -165,6 +172,7 @@ namespace Together
             global::System.Collections.Generic.IList<global::Together.DeTrafficSplitEntry> trafficSplit,
             global::Together.DeEndpointVisibility visibility,
             string? activeRolloutId,
+            global::Together.DeIPAllowlist? ipAllowlist,
             string id = default!,
             string projectId = default!,
             global::System.DateTime createdAt = default!,
@@ -182,6 +190,7 @@ namespace Together
             this.EndpointType = endpointType;
             this.Deployments = deployments;
             this.ActiveRolloutId = activeRolloutId;
+            this.IpAllowlist = ipAllowlist;
         }
 
         /// <summary>

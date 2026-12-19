@@ -31,7 +31,8 @@ namespace Together
             ref int? limit,
             ref string? after,
             ref string? modelResourcesId,
-            ref string? createdBy);
+            ref string? createdBy,
+            ref global::Together.ListTrainingSessionsOrderBy? orderBy);
         partial void PrepareListTrainingSessionsRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -39,7 +40,8 @@ namespace Together
             int? limit,
             string? after,
             string? modelResourcesId,
-            string? createdBy);
+            string? createdBy,
+            global::Together.ListTrainingSessionsOrderBy? orderBy);
         partial void ProcessListTrainingSessionsResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -69,6 +71,10 @@ namespace Together
         /// <param name="createdBy">
         /// Filter sessions in the current project by the creator ID. Pass "me" to show sessions you created.
         /// </param>
+        /// <param name="orderBy">
+        /// Order of the returned sessions: a field name, `created_at` or `updated_at`, optionally followed by ` asc` or ` desc`. A field without a direction sorts ascending. When omitted, the newest created sessions come first. Paging with `after` under `updated_at` is best-effort, since a session updated while you page can move to another page.<br/>
+        /// Example: updated_at desc
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
@@ -87,6 +93,7 @@ namespace Together
             string? after = default,
             string? modelResourcesId = default,
             string? createdBy = default,
+            global::Together.ListTrainingSessionsOrderBy? orderBy = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -96,6 +103,7 @@ namespace Together
                 after: after,
                 modelResourcesId: modelResourcesId,
                 createdBy: createdBy,
+                orderBy: orderBy,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -122,6 +130,10 @@ namespace Together
         /// <param name="createdBy">
         /// Filter sessions in the current project by the creator ID. Pass "me" to show sessions you created.
         /// </param>
+        /// <param name="orderBy">
+        /// Order of the returned sessions: a field name, `created_at` or `updated_at`, optionally followed by ` asc` or ` desc`. A field without a direction sorts ascending. When omitted, the newest created sessions come first. Paging with `after` under `updated_at` is best-effort, since a session updated while you page can move to another page.<br/>
+        /// Example: updated_at desc
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
@@ -140,6 +152,7 @@ namespace Together
             string? after = default,
             string? modelResourcesId = default,
             string? createdBy = default,
+            global::Together.ListTrainingSessionsOrderBy? orderBy = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -151,7 +164,8 @@ namespace Together
                 limit: ref limit,
                 after: ref after,
                 modelResourcesId: ref modelResourcesId,
-                createdBy: ref createdBy);
+                createdBy: ref createdBy,
+                orderBy: ref orderBy);
 
 
             var __authorizations = global::Together.EndPointSecurityResolver.ResolveAuthorizations(
@@ -185,6 +199,7 @@ namespace Together
                                 .AddOptionalParameter("after", after)
                                 .AddOptionalParameter("model_resources_id", modelResourcesId)
                                 .AddOptionalParameter("created_by", createdBy)
+                                .AddOptionalParameter("order_by", orderBy?.ToValueString())
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Together.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -230,7 +245,8 @@ namespace Together
                     limit: limit,
                     after: after,
                     modelResourcesId: modelResourcesId,
-                    createdBy: createdBy);
+                    createdBy: createdBy,
+                    orderBy: orderBy);
 
                 return __httpRequest;
             }
@@ -420,13 +436,13 @@ namespace Together
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_default = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_default = global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
+                                        __value_default = __content_default is not { Length: > 0 } ? null : global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_default = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_default = global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
+                                        __value_default = __content_default is not { Length: > 0 } ? null : global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -437,7 +453,7 @@ namespace Together
 
                                 throw global::Together.ApiException<global::Together.ErrorData>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_default ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_default is { Length: > 0 } ? __content_default : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_default,
                                     responseBody: __content_default,
                                     responseObject: __value_default,
@@ -480,7 +496,7 @@ namespace Together
                                 {
                                     throw global::Together.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -525,7 +541,7 @@ namespace Together
 
                                     throw global::Together.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
