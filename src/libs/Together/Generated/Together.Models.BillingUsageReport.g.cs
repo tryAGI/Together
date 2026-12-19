@@ -4,12 +4,12 @@
 namespace Together
 {
     /// <summary>
-    ///
+    /// Paginated billing usage for one organization and month.
     /// </summary>
     public sealed partial class BillingUsageReport
     {
         /// <summary>
-        ///
+        /// Object type. Always `list`.
         /// </summary>
         /// <default>"list"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("object")]
@@ -42,7 +42,7 @@ namespace Together
         public global::System.DateTime? LatestWindowEnd { get; set; }
 
         /// <summary>
-        ///
+        /// Currency of the reported costs. Always `USD`.
         /// </summary>
         /// <default>"USD"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("currency")]
@@ -88,8 +88,12 @@ namespace Together
         /// <param name="nextCursor">
         /// Opaque cursor for the next page; null when this is the last page.
         /// </param>
-        /// <param name="object"></param>
-        /// <param name="currency"></param>
+        /// <param name="object">
+        /// Object type. Always `list`.
+        /// </param>
+        /// <param name="currency">
+        /// Currency of the reported costs. Always `USD`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif

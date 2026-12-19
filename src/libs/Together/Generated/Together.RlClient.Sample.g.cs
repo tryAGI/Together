@@ -412,13 +412,13 @@ namespace Together
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_default = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_default = global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
+                                        __value_default = __content_default is not { Length: > 0 } ? null : global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_default = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_default = global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
+                                        __value_default = __content_default is not { Length: > 0 } ? null : global::Together.ErrorData.FromJson(__content_default, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -429,7 +429,7 @@ namespace Together
 
                                 throw global::Together.ApiException<global::Together.ErrorData>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_default ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_default is { Length: > 0 } ? __content_default : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_default,
                                     responseBody: __content_default,
                                     responseObject: __value_default,
@@ -472,7 +472,7 @@ namespace Together
                                 {
                                     throw global::Together.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -517,7 +517,7 @@ namespace Together
 
                                     throw global::Together.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -570,6 +570,11 @@ namespace Together
         /// Default Value: false<br/>
         /// Example: false
         /// </param>
+        /// <param name="captureStabilityInfo">
+        /// When true, capture stability information while sampling: what LOSS_TYPE_SCORE_CENTERING needs to know about the sampler's next-token distribution at every generated token. Each sequence's capture is named in `SampledSequence.capture_key`. Only available on models that support it, on a resource with a trainer, and currently only for untruncated sampling at temperature 1: leave `temperature` and `top_p` unset or 1, and `top_k` unset or -1. Capture costs memory proportional to sequence length, so leave it off unless you train with LOSS_TYPE_SCORE_CENTERING.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -582,6 +587,7 @@ namespace Together
             bool? promptLogprobs = default,
             int? topkPromptLogprobs = default,
             bool? returnRoutedExperts = default,
+            bool? captureStabilityInfo = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -593,6 +599,7 @@ namespace Together
                 PromptLogprobs = promptLogprobs,
                 TopkPromptLogprobs = topkPromptLogprobs,
                 ReturnRoutedExperts = returnRoutedExperts,
+                CaptureStabilityInfo = captureStabilityInfo,
             };
 
             return await SampleAsync(

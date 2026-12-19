@@ -40,6 +40,10 @@ namespace Together
         /// <summary>
         ///
         /// </summary>
+        LossTypeScoreCentering,
+        /// <summary>
+        ///
+        /// </summary>
         LossTypeUnspecified,
     }
 
@@ -62,6 +66,7 @@ namespace Together
                 RlLossType.LossTypeGrpo => "LOSS_TYPE_GRPO",
                 RlLossType.LossTypeImportanceSampling => "LOSS_TYPE_IMPORTANCE_SAMPLING",
                 RlLossType.LossTypePpo => "LOSS_TYPE_PPO",
+                RlLossType.LossTypeScoreCentering => "LOSS_TYPE_SCORE_CENTERING",
                 RlLossType.LossTypeUnspecified => "LOSS_TYPE_UNSPECIFIED",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -80,6 +85,7 @@ namespace Together
                 "LOSS_TYPE_GRPO" => RlLossType.LossTypeGrpo,
                 "LOSS_TYPE_IMPORTANCE_SAMPLING" => RlLossType.LossTypeImportanceSampling,
                 "LOSS_TYPE_PPO" => RlLossType.LossTypePpo,
+                "LOSS_TYPE_SCORE_CENTERING" => RlLossType.LossTypeScoreCentering,
                 "LOSS_TYPE_UNSPECIFIED" => RlLossType.LossTypeUnspecified,
                 _ => null,
             };
