@@ -36,14 +36,14 @@ namespace Together
         /// Generate audio from input text
         /// </summary>
         /// <param name="model">
-        /// The name of the model to query.  [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M - canopylabs/orpheus-3b-0.1-ft<br/>
-        /// Example: canopylabs/orpheus-3b-0.1-ft
+        /// The name of the model to query.  [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M<br/>
+        /// Example: hexgrad/Kokoro-82M
         /// </param>
         /// <param name="input">
         /// Input text to generate the audio for
         /// </param>
         /// <param name="voice">
-        /// The voice to use for generating the audio. The voices supported are different for each model. For eg - for canopylabs/orpheus-3b-0.1-ft, one of the voices supported is tara, for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick".   You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices).   `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
+        /// The voice to use for generating the audio. The voices supported are different for each model. For eg - for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick".   You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices).   `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
         /// </param>
         /// <param name="responseFormat">
         /// The format of audio output. Supported formats are mp3, wav, raw if streaming is false. If streaming is true, the only supported format is raw.<br/>
@@ -55,11 +55,11 @@ namespace Together
         /// Example: en
         /// </param>
         /// <param name="responseEncoding">
-        /// Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Orpheus, Kokoro, and Minimax models always return pcm_s16le regardless of this setting.<br/>
+        /// Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Kokoro and Minimax models always return pcm_s16le regardless of this setting.<br/>
         /// Default Value: pcm_f32le
         /// </param>
         /// <param name="sampleRate">
-        /// Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Orpheus and Kokoro models always output at 24000 Hz regardless of this setting.<br/>
+        /// Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Kokoro models always output at 24000 Hz regardless of this setting.<br/>
         /// Default Value: 44100
         /// </param>
         /// <param name="bitRate">

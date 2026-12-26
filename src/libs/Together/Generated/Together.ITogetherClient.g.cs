@@ -98,6 +98,11 @@ namespace Together
         /// <summary>
         ///
         /// </summary>
+        public CapacityServiceClient CapacityService { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public ChatClient Chat { get; }
 
         /// <summary>
@@ -139,11 +144,6 @@ namespace Together
         ///
         /// </summary>
         public EndpointServiceClient EndpointService { get; }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public EvaluationClient Evaluation { get; }
 
         /// <summary>
         ///
@@ -209,6 +209,11 @@ namespace Together
         ///
         /// </summary>
         public RerankClient Rerank { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ResponsesClient Responses { get; }
 
         /// <summary>
         ///
