@@ -58,6 +58,15 @@ namespace Together
         public bool? ReturnRoutedExperts { get; set; }
 
         /// <summary>
+        /// When true, capture stability information while sampling: what LOSS_TYPE_SCORE_CENTERING needs to know about the sampler's next-token distribution at every generated token. Each sequence's capture is named in `SampledSequence.capture_key`. Only available on models that support it, on a resource with a trainer, and currently only for untruncated sampling at temperature 1: leave `temperature` and `top_p` unset or 1, and `top_k` unset or -1. Capture costs memory proportional to sequence length, so leave it off unless you train with LOSS_TYPE_SCORE_CENTERING.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </summary>
+        /// <example>false</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("capture_stability_info")]
+        public bool? CaptureStabilityInfo { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -92,6 +101,11 @@ namespace Together
         /// Default Value: false<br/>
         /// Example: false
         /// </param>
+        /// <param name="captureStabilityInfo">
+        /// When true, capture stability information while sampling: what LOSS_TYPE_SCORE_CENTERING needs to know about the sampler's next-token distribution at every generated token. Each sequence's capture is named in `SampledSequence.capture_key`. Only available on models that support it, on a resource with a trainer, and currently only for untruncated sampling at temperature 1: leave `temperature` and `top_p` unset or 1, and `top_k` unset or -1. Capture costs memory proportional to sequence length, so leave it off unless you train with LOSS_TYPE_SCORE_CENTERING.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -101,7 +115,8 @@ namespace Together
             int? numSamples,
             bool? promptLogprobs,
             int? topkPromptLogprobs,
-            bool? returnRoutedExperts)
+            bool? returnRoutedExperts,
+            bool? captureStabilityInfo)
         {
             this.ModelInputs = modelInputs ?? throw new global::System.ArgumentNullException(nameof(modelInputs));
             this.SamplingParams = samplingParams;
@@ -109,6 +124,7 @@ namespace Together
             this.PromptLogprobs = promptLogprobs;
             this.TopkPromptLogprobs = topkPromptLogprobs;
             this.ReturnRoutedExperts = returnRoutedExperts;
+            this.CaptureStabilityInfo = captureStabilityInfo;
         }
 
         /// <summary>
