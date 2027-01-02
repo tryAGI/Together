@@ -114,6 +114,11 @@ namespace Together
         /// Default Value: false<br/>
         /// Example: false
         /// </param>
+        /// <param name="captureStabilityInfo">
+        /// Capture stability information for Score Centering on a supported model with a trainer. The returned `logprobs` and the capture use the sampling temperature. Pass each sequence's `capture_key` and `logprobs` unchanged to Score Centering. Use the same temperature for all sequences in a training request. Leave `temperature` unset or set it above 1e-6, keep `top_p` unset or 1, and keep `top_k` unset or -1. Capture uses memory proportional to sequence length.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -126,6 +131,7 @@ namespace Together
             bool? promptLogprobs = default,
             int? topkPromptLogprobs = default,
             bool? returnRoutedExperts = default,
+            bool? captureStabilityInfo = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

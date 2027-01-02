@@ -23,6 +23,9 @@ namespace Together
         /// <param name="after">
         /// Cursor from a previous list response.
         /// </param>
+        /// <param name="channel">
+        /// Release channel to list. `CONFIG_CHANNEL_STABLE` lists each Model Garden profile's pinned revision, plus the newest certified revision of configs the Garden never pins; the first page carries every pinned row on top of `limit`, so later pages may run short. When omitted, lists the newest certified revision of each config.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
@@ -49,6 +52,7 @@ namespace Together
             string? referenceModel = default,
             int? limit = default,
             string? after = default,
+            global::Together.ConfigServiceListProjectConfigsChannel? channel = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -69,6 +73,9 @@ namespace Together
         /// </param>
         /// <param name="after">
         /// Cursor from a previous list response.
+        /// </param>
+        /// <param name="channel">
+        /// Release channel to list. `CONFIG_CHANNEL_STABLE` lists each Model Garden profile's pinned revision, plus the newest certified revision of configs the Garden never pins; the first page carries every pinned row on top of `limit`, so later pages may run short. When omitted, lists the newest certified revision of each config.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -96,6 +103,7 @@ namespace Together
             string? referenceModel = default,
             int? limit = default,
             string? after = default,
+            global::Together.ConfigServiceListProjectConfigsChannel? channel = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

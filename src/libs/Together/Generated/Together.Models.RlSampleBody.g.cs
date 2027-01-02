@@ -58,6 +58,15 @@ namespace Together
         public bool? ReturnRoutedExperts { get; set; }
 
         /// <summary>
+        /// Capture stability information for Score Centering on a supported model with a trainer. The returned `logprobs` and the capture use the sampling temperature. Pass each sequence's `capture_key` and `logprobs` unchanged to Score Centering. Use the same temperature for all sequences in a training request. Leave `temperature` unset or set it above 1e-6, keep `top_p` unset or 1, and keep `top_k` unset or -1. Capture uses memory proportional to sequence length.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </summary>
+        /// <example>false</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("capture_stability_info")]
+        public bool? CaptureStabilityInfo { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -92,6 +101,11 @@ namespace Together
         /// Default Value: false<br/>
         /// Example: false
         /// </param>
+        /// <param name="captureStabilityInfo">
+        /// Capture stability information for Score Centering on a supported model with a trainer. The returned `logprobs` and the capture use the sampling temperature. Pass each sequence's `capture_key` and `logprobs` unchanged to Score Centering. Use the same temperature for all sequences in a training request. Leave `temperature` unset or set it above 1e-6, keep `top_p` unset or 1, and keep `top_k` unset or -1. Capture uses memory proportional to sequence length.<br/>
+        /// Default Value: false<br/>
+        /// Example: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -101,7 +115,8 @@ namespace Together
             int? numSamples,
             bool? promptLogprobs,
             int? topkPromptLogprobs,
-            bool? returnRoutedExperts)
+            bool? returnRoutedExperts,
+            bool? captureStabilityInfo)
         {
             this.ModelInputs = modelInputs ?? throw new global::System.ArgumentNullException(nameof(modelInputs));
             this.SamplingParams = samplingParams;
@@ -109,6 +124,7 @@ namespace Together
             this.PromptLogprobs = promptLogprobs;
             this.TopkPromptLogprobs = topkPromptLogprobs;
             this.ReturnRoutedExperts = returnRoutedExperts;
+            this.CaptureStabilityInfo = captureStabilityInfo;
         }
 
         /// <summary>

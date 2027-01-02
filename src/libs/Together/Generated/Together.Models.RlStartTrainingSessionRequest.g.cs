@@ -54,6 +54,14 @@ namespace Together
         public bool? LoadOptimizer { get; set; }
 
         /// <summary>
+        /// LoRA adapter in this project's model registry to start the session from, such as the adapter of a LoRA fine-tuning job: `together://&lt;adapter_object_id&gt;` or `together://&lt;adapter_object_id&gt;@&lt;adapter_object_revision_id&gt;`. The session takes the adapter's rank and alpha, and starts at step 0 with a fresh optimizer. The adapter must be trained on the resource's base model, which must accept adapters, and the resource must be a LoRA resource with a trainer. Mutually exclusive with `resume_from_checkpoint_id`.<br/>
+        /// Example: together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K
+        /// </summary>
+        /// <example>together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("resume_from_checkpoint_ref")]
+        public string? ResumeFromCheckpointRef { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -84,6 +92,10 @@ namespace Together
         /// Whether to restore optimizer state and step from a training checkpoint. Omitted or true restores them; false loads weights only with a fresh optimizer and step 0. Not valid for inference checkpoints, which have no optimizer state.<br/>
         /// Example: true
         /// </param>
+        /// <param name="resumeFromCheckpointRef">
+        /// LoRA adapter in this project's model registry to start the session from, such as the adapter of a LoRA fine-tuning job: `together://&lt;adapter_object_id&gt;` or `together://&lt;adapter_object_id&gt;@&lt;adapter_object_revision_id&gt;`. The session takes the adapter's rank and alpha, and starts at step 0 with a fresh optimizer. The adapter must be trained on the resource's base model, which must accept adapters, and the resource must be a LoRA resource with a trainer. Mutually exclusive with `resume_from_checkpoint_id`.<br/>
+        /// Example: together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -93,7 +105,8 @@ namespace Together
             global::Together.RlLoraConfig? loraConfig,
             string? displayName,
             global::Together.RlTrainingSessionMetadata? metadata,
-            bool? loadOptimizer)
+            bool? loadOptimizer,
+            string? resumeFromCheckpointRef)
         {
             this.ResumeFromCheckpointId = resumeFromCheckpointId;
             this.LoraConfig = loraConfig;
@@ -101,6 +114,7 @@ namespace Together
             this.DisplayName = displayName;
             this.Metadata = metadata;
             this.LoadOptimizer = loadOptimizer;
+            this.ResumeFromCheckpointRef = resumeFromCheckpointRef;
         }
 
         /// <summary>
