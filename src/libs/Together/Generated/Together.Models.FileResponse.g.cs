@@ -84,6 +84,27 @@ namespace Together
         public global::Together.FileValidationReport? ValidationReport { get; set; }
 
         /// <summary>
+        /// Unix timestamp in seconds of when the file was last uploaded or used by a request.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("last_used_at")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Together.JsonConverters.UnixTimestampJsonConverter))]
+        public global::System.DateTimeOffset? LastUsedAt { get; set; }
+
+        /// <summary>
+        /// Unix timestamp in seconds of when the file was deleted. Absent on files that have not been deleted.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("deleted_at")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Together.JsonConverters.UnixTimestampJsonConverter))]
+        public global::System.DateTimeOffset? DeletedAt { get; set; }
+
+        /// <summary>
+        /// Why the file was deleted. `user` means it was deleted by a user request, and `retention` means it was not used within the file retention period. Absent on files that have not been deleted.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("deletion_reason")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Together.JsonConverters.FileResponseDeletionReasonJsonConverter))]
+        public global::Together.FileResponseDeletionReason? DeletionReason { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -123,6 +144,15 @@ namespace Together
         /// validation has run; absent on files that bypassed validation<br/>
         /// or have not yet been validated.
         /// </param>
+        /// <param name="lastUsedAt">
+        /// Unix timestamp in seconds of when the file was last uploaded or used by a request.
+        /// </param>
+        /// <param name="deletedAt">
+        /// Unix timestamp in seconds of when the file was deleted. Absent on files that have not been deleted.
+        /// </param>
+        /// <param name="deletionReason">
+        /// Why the file was deleted. `user` means it was deleted by a user request, and `retention` means it was not used within the file retention period. Absent on files that have not been deleted.
+        /// </param>
         /// <param name="object">
         /// The object type, which is always `file`.
         /// </param>
@@ -138,6 +168,9 @@ namespace Together
             global::Together.FileType fileType,
             global::Together.FileProcessingStatus? processingStatus,
             global::Together.FileValidationReport? validationReport,
+            global::System.DateTimeOffset? lastUsedAt,
+            global::System.DateTimeOffset? deletedAt,
+            global::Together.FileResponseDeletionReason? deletionReason,
             string @object = "file")
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -149,6 +182,9 @@ namespace Together
             this.FileType = fileType;
             this.ProcessingStatus = processingStatus;
             this.ValidationReport = validationReport;
+            this.LastUsedAt = lastUsedAt;
+            this.DeletedAt = deletedAt;
+            this.DeletionReason = deletionReason;
         }
 
         /// <summary>

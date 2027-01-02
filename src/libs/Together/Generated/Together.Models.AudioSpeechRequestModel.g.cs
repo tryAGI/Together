@@ -11,10 +11,6 @@ namespace Together
         /// <summary>
         ///
         /// </summary>
-        CanopylabsOrpheus3b01Ft,
-        /// <summary>
-        ///
-        /// </summary>
         CartesiaSonic,
         /// <summary>
         ///
@@ -34,7 +30,6 @@ namespace Together
         {
             return value switch
             {
-                AudioSpeechRequestModel.CanopylabsOrpheus3b01Ft => "canopylabs/orpheus-3b-0.1-ft",
                 AudioSpeechRequestModel.CartesiaSonic => "cartesia/sonic",
                 AudioSpeechRequestModel.HexgradKokoro82m => "hexgrad/Kokoro-82M",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -47,7 +42,6 @@ namespace Together
         {
             return value switch
             {
-                "canopylabs/orpheus-3b-0.1-ft" => AudioSpeechRequestModel.CanopylabsOrpheus3b01Ft,
                 "cartesia/sonic" => AudioSpeechRequestModel.CartesiaSonic,
                 "hexgrad/Kokoro-82M" => AudioSpeechRequestModel.HexgradKokoro82m,
                 _ => null,

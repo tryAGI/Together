@@ -84,6 +84,23 @@ namespace Together
         /// <param name="id">
         /// The ID of the file to get the content of
         /// </param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Together.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> GetFilesByIdContentWriteToAsync(
+            string id,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Together.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get file contents<br/>
+        /// Get the contents of a single uploaded data file.
+        /// </summary>
+        /// <param name="id">
+        /// The ID of the file to get the content of
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>

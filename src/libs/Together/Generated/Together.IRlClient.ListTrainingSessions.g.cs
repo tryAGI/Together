@@ -24,6 +24,10 @@ namespace Together
         /// <param name="createdBy">
         /// Filter sessions in the current project by the creator ID. Pass "me" to show sessions you created.
         /// </param>
+        /// <param name="orderBy">
+        /// Order of the returned sessions: a field name, `created_at` or `updated_at`, optionally followed by ` asc` or ` desc`. A field without a direction sorts ascending. When omitted, the newest created sessions come first. Paging with `after` under `updated_at` is best-effort, since a session updated while you page can move to another page.<br/>
+        /// Example: updated_at desc
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
@@ -42,6 +46,7 @@ namespace Together
             string? after = default,
             string? modelResourcesId = default,
             string? createdBy = default,
+            global::Together.ListTrainingSessionsOrderBy? orderBy = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -64,6 +69,10 @@ namespace Together
         /// <param name="createdBy">
         /// Filter sessions in the current project by the creator ID. Pass "me" to show sessions you created.
         /// </param>
+        /// <param name="orderBy">
+        /// Order of the returned sessions: a field name, `created_at` or `updated_at`, optionally followed by ` asc` or ` desc`. A field without a direction sorts ascending. When omitted, the newest created sessions come first. Paging with `after` under `updated_at` is best-effort, since a session updated while you page can move to another page.<br/>
+        /// Example: updated_at desc
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Together.ApiException"></exception>
@@ -82,6 +91,7 @@ namespace Together
             string? after = default,
             string? modelResourcesId = default,
             string? createdBy = default,
+            global::Together.ListTrainingSessionsOrderBy? orderBy = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

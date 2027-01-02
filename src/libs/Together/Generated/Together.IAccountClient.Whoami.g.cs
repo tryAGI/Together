@@ -6,7 +6,7 @@ namespace Together
     {
         /// <summary>
         /// Identify the caller<br/>
-        /// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.<br/>
+        /// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.<br/>
         /// For project-scoped credentials, `project.slug` can be used with an endpoint slug as `&lt;project_slug&gt;/&lt;endpoint_slug&gt;` to form the `model` value in dedicated endpoint inference calls.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -23,7 +23,7 @@ namespace Together
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Identify the caller<br/>
-        /// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.<br/>
+        /// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.<br/>
         /// For project-scoped credentials, `project.slug` can be used with an endpoint slug as `&lt;project_slug&gt;/&lt;endpoint_slug&gt;` to form the `model` value in dedicated endpoint inference calls.
         /// </summary>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

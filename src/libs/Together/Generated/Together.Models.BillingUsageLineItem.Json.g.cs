@@ -2,7 +2,7 @@
 
 namespace Together
 {
-    public sealed partial class BillingUsageLineItem
+    public readonly partial struct BillingUsageLineItem
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -54,7 +54,7 @@ namespace Together
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
                 typeof(global::Together.BillingUsageLineItem),
-                jsonSerializerContext) as global::Together.BillingUsageLineItem;
+                jsonSerializerContext) as global::Together.BillingUsageLineItem?;
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Together
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
                 typeof(global::Together.BillingUsageLineItem),
-                jsonSerializerContext).ConfigureAwait(false)) as global::Together.BillingUsageLineItem;
+                jsonSerializerContext).ConfigureAwait(false)) as global::Together.BillingUsageLineItem?;
         }
 
         /// <summary>

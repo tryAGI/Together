@@ -141,6 +141,14 @@ namespace Together
         public required global::Together.RlSessionPolicyState PolicyState { get; set; }
 
         /// <summary>
+        /// Model-registry adapter the session started from, pinned to the revision resolved when the session started. Absent when the session did not start from an adapter.<br/>
+        /// Example: together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K
+        /// </summary>
+        /// <example>together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("resume_from_checkpoint_ref")]
+        public string? ResumeFromCheckpointRef { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -208,6 +216,10 @@ namespace Together
         /// <param name="loraConfig">
         /// LoRA adapter configuration. Present only for sessions running on a LoRA-enabled model resource.
         /// </param>
+        /// <param name="resumeFromCheckpointRef">
+        /// Model-registry adapter the session started from, pinned to the revision resolved when the session started. Absent when the session did not start from an adapter.<br/>
+        /// Example: together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -227,7 +239,8 @@ namespace Together
             string? displayName,
             global::Together.RlTrainingSessionError? error,
             string? resumeFromCheckpointId,
-            global::Together.RlLoraConfig? loraConfig)
+            global::Together.RlLoraConfig? loraConfig,
+            string? resumeFromCheckpointRef)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.DisplayName = displayName;
@@ -245,6 +258,7 @@ namespace Together
             this.BaseModel = baseModel ?? throw new global::System.ArgumentNullException(nameof(baseModel));
             this.CreatedBy = createdBy ?? throw new global::System.ArgumentNullException(nameof(createdBy));
             this.PolicyState = policyState ?? throw new global::System.ArgumentNullException(nameof(policyState));
+            this.ResumeFromCheckpointRef = resumeFromCheckpointRef;
         }
 
         /// <summary>

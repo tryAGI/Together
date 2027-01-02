@@ -76,6 +76,10 @@ namespace Together
         /// Whether to restore optimizer state and step from a training checkpoint. Omitted or true restores them; false loads weights only with a fresh optimizer and step 0. Not valid for inference checkpoints, which have no optimizer state.<br/>
         /// Example: true
         /// </param>
+        /// <param name="resumeFromCheckpointRef">
+        /// LoRA adapter in this project's model registry to start the session from, such as the adapter of a LoRA fine-tuning job: `together://&lt;adapter_object_id&gt;` or `together://&lt;adapter_object_id&gt;@&lt;adapter_object_revision_id&gt;`. The session takes the adapter's rank and alpha, and starts at step 0 with a fresh optimizer. The adapter must be trained on the resource's base model, which must accept adapters, and the resource must be a LoRA resource with a trainer. Mutually exclusive with `resume_from_checkpoint_id`.<br/>
+        /// Example: together://ml_A1b2C3d4E5f6G7h8I9j0K@rv_A1b2C3d4E5f6G7h8I9j0K
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -86,6 +90,7 @@ namespace Together
             string? displayName = default,
             global::Together.RlTrainingSessionMetadata? metadata = default,
             bool? loadOptimizer = default,
+            string? resumeFromCheckpointRef = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

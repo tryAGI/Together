@@ -78,6 +78,7 @@ namespace Together
         /// Who can discover the endpoint. `VISIBILITY_PRIVATE` restricts it to the project; `VISIBILITY_INTERNAL` shares it with the organization.<br/>
         /// Default Value: VISIBILITY_PRIVATE
         /// </param>
+        /// <param name="ipAllowlist"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -85,6 +86,7 @@ namespace Together
             string projectId,
             string name,
             global::Together.DeCreateEndpointRequestVisibility? visibility = default,
+            global::Together.DeIPAllowlist? ipAllowlist = default,
             global::Together.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

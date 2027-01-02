@@ -55,6 +55,12 @@ namespace Together
         public global::Together.RlDPPOLossParams? DppoParams { get; set; }
 
         /// <summary>
+        /// Parameters for Score Centering loss. Only valid when `type` is `LOSS_TYPE_SCORE_CENTERING`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("score_centering_params")]
+        public global::Together.RlScoreCenteringLossParams? ScoreCenteringParams { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -77,6 +83,9 @@ namespace Together
         /// <param name="dppoParams">
         /// Parameters for DPPO loss. Only valid when `type` is `LOSS_TYPE_DPPO`.
         /// </param>
+        /// <param name="scoreCenteringParams">
+        /// Parameters for Score Centering loss. Only valid when `type` is `LOSS_TYPE_SCORE_CENTERING`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -87,7 +96,8 @@ namespace Together
             global::Together.RlPPOLossParams? ppoParams,
             global::Together.RlCISPOLossParams? cispoParams,
             global::Together.RlDROLossParams? droParams,
-            global::Together.RlDPPOLossParams? dppoParams)
+            global::Together.RlDPPOLossParams? dppoParams,
+            global::Together.RlScoreCenteringLossParams? scoreCenteringParams)
         {
             this.Type = type;
             this.CrossEntropyParams = crossEntropyParams;
@@ -96,6 +106,7 @@ namespace Together
             this.CispoParams = cispoParams;
             this.DroParams = droParams;
             this.DppoParams = dppoParams;
+            this.ScoreCenteringParams = scoreCenteringParams;
         }
 
         /// <summary>
